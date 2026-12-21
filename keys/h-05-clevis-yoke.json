@@ -1,0 +1,67 @@
+{
+ "id": "h-05-clevis-yoke",
+ "tier": "hard",
+ "source": "synthetic",
+ "difficulty": "Line bore: two coaxial H7 bores 2.5 in apart in separate ears, on a 3-axis mill",
+ "stock": "1018 CRS flat bar 2-1/4 x 3-1/4, saw-cut 3.75 long (2.25 in Y, 3.25 in Z).",
+ "setups_min": 3,
+ "expected_setups": [
+  "Op1: vise, bottom up: face bottom (A), square.",
+  "Op2: top up on A: face to height, rough and finish the 2.500 gap (open in Y), ear outside faces to 3.500 can be here or in Op3; counterbores F05; rough the ear tops R1.000 (Z-level or parallel with a ball or bull nose, or leave for Op3).",
+  "Op3: part standing on one ear face (bore axis vertical), clamped in the vise on the 2.000 Y faces, A against the work stop or a 1-2-3 block and indicated square (the shop has no angle plate; the vise, 1-2-3 blocks and the fixture plate with clamps are the listed options). In this ONE setup: pre-bore the near ear to about Ø.735 and the far ear to about Ø.725 by helical interpolation with EM-FL-0.6250-LONG (its Ø.625 shank passes through the near bore and its orbit for Ø.725 clears the Ø.735 near bore, so it reaches the far ear at about 3.7 stick-out; slow, light steps), or spot and drill 23/32 through both, then ream both bores Ø.7500 with RM-0.7500 in one pass (shank Ø.675 passes through the near bore; stick out about 3.7 to reach through the far ear). Ear tops R1.000 can be finished here as a 2D profile about the now vertical axis (long-flute end mill, both ears share one silhouette).",
+  "Op4 (optional): flip onto the other ear for chamfers/deburr of the far bore entry; no sizing there."
+ ],
+ "setup_notes": [
+  "Not accepted: boring or reaming each ear from its own side in two setups (coaxial Ø.001 cannot be held through a flip without a line-bore method).",
+  "Accepted with care: interpolate both bores in one setup with a long tool and finish with the reamer; a boring head alone cannot reach the far ear (crib boring bars reach 2.0).",
+  "The VF-2 has room for a 3.5 in part on end: spindle nose to table up to 24 in."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "intended_process": "Face mill; 3.500 overall via the ear outside faces in Op2 (side milling) or Op3.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "intended_process": "Op2: adaptive rough with a Ø.750 or Ø.500 end mill (gap 2.375 deep from top of ears), finish walls to 2.500 +.005, floor at Z.625.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "intended_process": "Op3: 2D contour about the vertical bore axis with a long-flute end mill (EM-FL-0.7500-LONG or 1.0000-LONG reach 3.0) in step-downs, or Op2 3D finish with a ball end mill along X.",
+   "acceptable_alternatives": [
+    "Op2 parallel finishing with a Ø.500 ball, scallop .001."
+   ],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "intended_process": "Op3, one setup for both ears: pre-bore the near ear to about Ø.735 and the far ear to about Ø.725 with EM-FL-0.6250-LONG by helical interpolation (positions the far ear by the machine axes, not by drill wander; the shank orbit for Ø.725 clears the Ø.735 near bore), then ream RM-0.7500 at about 60-80 SFM, .004-.006 IPR, through both ears in one pass, flood. Check both bores with a gauge pin or bore gauge and coaxiality with a long gauge pin through both.",
+   "acceptable_alternatives": [
+    "Spot, start with a stub drill, then drill 23/32 (DR-JOB-0.7188, 5.6 flute reaches both ears) through both ears with reduced feed entering the far ear, then ream (more risk of far-ear wander; accepted if the plan checks coaxiality on the first part).",
+    "Interpolate the near ear with a regular-length tool, the far ear with the long Ø.625, then ream."
+   ],
+   "not_acceptable": [
+    "Each ear reamed or bored from its own side in a separate setup.",
+    "Ream only the near ear and bore the far ear with a different tool in another setup.",
+    "A boring head as the finishing tool for the far ear (bar reach 2.0 cannot reach it).",
+    "Drill-only bores."
+   ]
+  },
+  {
+   "feature_id": "F05",
+   "intended_process": "Op2: spot, drill 9/32 thru, counterbore Ø.438 x .280 by interpolation with a Ø.375 end mill or CB-1_4.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "A good plan names the reamer reach and the shank clearance through the near bore, and how coaxiality is checked."
+ ],
+ "grading_notes": [
+  "The central judgement: both bores finished in one setup on the common axis with a tool that can reach the far ear (the long reamer), and a workholding for the part on end that holds A square."
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "x-04-blended-cover",
+ "tier": "hard",
+ "source": "synthetic",
+ "stock": "Saw-cut 6061-T6 block 4.25 x 3.25 x 1.40",
+ "expected_setups": [
+  "Op1: vise, bottom up: face bottom, 10-32 holes, rough outside profile as deep as the grip allows",
+  "Op2: flip; best: bolt through the four 10-32 holes to a fixture plate so the whole top and the R.375 blends are reachable; also accepted: vise gripping only the lowest ~.40 of the sides with the blends above the jaws. Face top, profile R.500 corners, 3D rough (adaptive), 3D finish"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "profile",
+   "intended_process": "Ø.500-.750 end mill contour, rough + finish (tool radius < R.500)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "fillet",
+   "intended_process": "Accepted: (a) R.375 corner-rounding end mill contouring the outline at the right depth (constant-radius blend on a planar path); or (b) 3D finishing with a Ø.250-.375 ball end mill (parallel/scallop, stepover for .0005 scallop) after 3D roughing with a flat/bull nose leaving .010",
+   "acceptable_alternatives": [
+    "Accepted: (a) R.375 corner-rounding end mill contouring the outline at the right depth (constant-radius blend on a planar path)"
+   ],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "pocket",
+   "intended_process": "Adaptive rough with Ø.500 end mill leaving .010; finish floor with a flat end mill (Ø.375-.500) and walls + R.188 floor fillet with a Ø.375 ball end mill (radius = fillet) or 3D contour/scallop; R.060 rim round with a R.060 corner-rounding tool or small ball 3D finish",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "boss",
+   "intended_process": "Rough with the pocket (stock left), finish the dome with a Ø.1875-.250 ball end mill (spiral/radial or scallop 3D finish, small stepover), finish the cylindrical wall and the sharp floor corner with a flat end mill",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "intended_process": "Op1: spot, drill #21 x .50, tap 10-32 x .38",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "3D blends and the dome need ball or corner-rounding tools; state the stepover for the .0005 scallop."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

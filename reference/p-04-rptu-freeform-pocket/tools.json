@@ -1,0 +1,15 @@
+{
+  "units": "mm",
+  "source": "Program header: (T1 D=6. CR=0. - SCHAFTFRSER), a 6 mm flat end mill. crib_id is null; map before grading.",
+  "tools": [
+    {
+      "number": 1,
+      "h": 1,
+      "diameter_mm": 6,
+      "corner_radius_mm": 0,
+      "type": "flat_end_mill",
+      "description": "6 mm flat end mill (Schaftfraeser)",
+      "crib_id": null
+    }
+  ]
+}

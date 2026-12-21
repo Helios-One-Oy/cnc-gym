@@ -1,0 +1,58 @@
+{
+ "id": "x-07-octagonal-housing",
+ "tier": "hard",
+ "source": "catalogue",
+ "stock": "Pre-sized 6061-T6 blank 80 x 80 x 70 mm (3.150 x 3.150 x 2.756 in), all faces finished; the square base (Z -70..-54) and the top face stay as supplied; the octagon is milled from the blank",
+ "expected_setups": [
+  "Op1: vise, top up, grip only the 16 mm square base flange (about 10-12 mm in the jaws on parallels; jaw tops at least 3 mm below Z-54 so the tool can finish the flange top), XY zero probed at part centre, Z0 on the blank top; octagon exterior 74 A/F to Z-54 cut from the top as a 2D profile (the facets are vertical, no indexing needed), flange top face Z-54, top cavity",
+  "Op2-Op9: one setup per facet for the 8 obround slots: part on its side with the facet up, vise jaws on the opposite parallel facet pair at 90° to it (octagon body only; the square base overhangs the jaw end), parallels under the down facet beside its slot, stop against the base shoulder; probe the facet centre"
+ ],
+ "setup_notes": [
+  "A 4th axis (rotary with a chuck/fixture on the square base, 8 x 45° index) is the natural VF-2 alternative for the 8 facets and is preferred by many shops; 3+2 on a trunnion or a 4th axis/tombstone is an accepted alternative"
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "profile",
+   "intended_process": "Op1 from the top (no 3+2 needed: facets are vertical): 2D adaptive rough in Z steps with a 3/4 in (or 1/2 in) 3FL aluminum end mill of at least 57 mm (2.25 in) reach, leave ~0.25 mm; finish facets by 2D contour, climb, in 1-2 Z levels with a long-reach/long-flute end mill; check holder clearance at full depth (stickout ~60 mm)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "step",
+   "intended_process": "Op1: floor finish with the same flat end mill as F01 (last Z level of the profile / 2D pocket floor pass); tool runs off the flange edge, jaws must sit below Z-54",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "counterbore",
+   "intended_process": "Op1: helical entry + adaptive rough with a 1/2 in end mill together with F04, finish wall and floor; flat end mill",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "pocket",
+   "intended_process": "Op1: helical entry, adaptive rough/finish with the 1/2 in end mill; finish wall and floor",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "pocket",
+   "intended_process": "Op2-Op9 (or 4th axis / 3+2): 2D pocket with a 3/8 in end mill (radius 4.76 < 0.8 x R8), helical/ramp entry, leave ~0.2 mm, finish contour and floor; also acceptable: slot the centre with a 1/2 in end mill then finish the contour with the 3/8 in",
+   "acceptable_alternatives": [
+    "also acceptable: slot the centre with a 1/2 in end mill then finish the contour with the 3/8 in"
+   ],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Eight facet slots: eight vise setups or a 4th axis; state the choice and its time cost.",
+  "Long reach to Z-54 from the top: check holder clearance."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

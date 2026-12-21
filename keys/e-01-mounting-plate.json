@@ -1,0 +1,45 @@
+{
+ "id": "e-01-mounting-plate",
+ "tier": "easy",
+ "source": "synthetic",
+ "stock": "Pre-squared 6061-T6 blank 6.00 x 4.00 x .530 (XY at finish size, bottom finished)",
+ "expected_setups": [
+  "Op1: vise on parallels, top up; face and all holes"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Face mill (Ø2-3 in shell/face mill), one finish pass at .030 DOC",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "through_hole",
+   "intended_process": "Spot drill 90°, drill 9/32 (.281) thru",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "tapped_hole",
+   "intended_process": "Spot drill, drill #7 (.201) thru, tap 1/4-20 thru (spiral-point rigid tap)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "counterbore",
+   "intended_process": "Spot drill, drill 9/32 (.281) thru, then counterbore Ø.438 x .250 flat bottom by circular/helical interpolation with a 3/8 end mill (or a 1/4 SHCS counterbore tool)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Thread callouts govern: tapped holes are modeled at tap-drill size."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

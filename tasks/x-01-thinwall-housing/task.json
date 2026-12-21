@@ -1,0 +1,92 @@
+{
+ "id": "x-01-thinwall-housing",
+ "name": "Thin-wall housing",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 5,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "4.00 x 3.00 x 2.000",
+ "bounding_box_in": [
+  4.0,
+  3.0,
+  2.0
+ ],
+ "bounding_box_mm": [
+  101.6,
+  76.2,
+  50.8
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "bottom and top faces, 2.000 overall",
+   "tolerance": "2.000 ±.003"
+  },
+  {
+   "feature_id": "F02",
+   "type": "step",
+   "key_dims": "outside profile 4.000 x 3.000, vertical corners R.250"
+  },
+  {
+   "feature_id": "F03",
+   "type": "pocket",
+   "key_dims": "3.500 x 2.840 x 1.750 deep, corner R.250, floor fillet R.030; side walls .080, end walls .250, floor .250",
+   "tolerance": "side wall .080 ±.003"
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "4-40 UNC-2B x .25 deep, drill #43 (.089) x .35",
+   "location": "top face X±1.875 Y±1.000 (in end walls)"
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "6-32 UNC-2B x .25 deep, drill #36 (.1065) x .35",
+   "location": "bottom face X±1.875 Y±.500"
+  },
+  {
+   "feature_id": "F06",
+   "type": "through_hole",
+   "key_dims": "Ø.625 thru end wall (connector)",
+   "location": "+X face, Y0 Z1.100",
+   "tolerance": "Ø.625 +.002/-.000"
+  },
+  {
+   "feature_id": "F07",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "4-40 UNC-2B thru end wall",
+   "location": "+X face, Y±.625 Z1.100"
+  },
+  {
+   "feature_id": "F08",
+   "type": "through_hole",
+   "key_dims": "Ø.375 thru end wall",
+   "location": "-X face, Y0 Z1.000"
+  },
+  {
+   "feature_id": "F09",
+   "type": "through_hole",
+   "qty": 2,
+   "key_dims": "Ø.250 thru .080 side wall",
+   "location": "+Y face, X±1.000 Z1.200"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

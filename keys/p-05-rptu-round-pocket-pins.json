@@ -1,0 +1,40 @@
+{
+  "id": "p-05-rptu-round-pocket-pins",
+  "tier": "hard",
+  "source": "public-real",
+  "basis": "Based on the published Fusion 360 program 9.ngc from the same Zenodo record: one setup, one 6 mm flat end mill (T1) for every operation, facing 1 mm off the top, then adaptive clearing, pockets and contours, S16000 to S18000, feeds 333 to 2000 mm/min, no coolant. A senior programmer on a VF-2 would keep the single setup but not the single tool; the alternatives below are CNC Gym judgement.",
+  "stock": "Aluminium block 80 x 80 x 50 mm (source record), sides used as is. The source program faces 1 mm off the top (Z0 at the stock top, part top at Z-1), so the blank must stand at least 1 mm above the model top.",
+  "expected_setups": [
+    "One setup: 6 in vise, block on parallels, top up, about 8 to 15 mm of grip below the deepest feature. Z0 on the stock top or the finished top, XY on the block centre or a corner (the source used a corner)."
+  ],
+  "features": [
+    {
+      "feature_id": "F01",
+      "intended_process": "Face 1 mm."
+    },
+    {
+      "feature_id": "F02",
+      "intended_process": "Adaptive clear the pocket around the islands and pins with a 6 mm end mill (or 1/4 in), finish floor and wall."
+    },
+    {
+      "feature_id": "F03",
+      "intended_process": "Contour the island walls; step down to Z46 on the lower islands; finish with small stock to leave."
+    },
+    {
+      "feature_id": "F04",
+      "intended_process": "Ø4 pins are bosses: contour around them with the end mill; light finish passes, they are slender (about 4 mm across, up to 6 mm tall)."
+    },
+    {
+      "feature_id": "F05",
+      "intended_process": "Helical interpolate with a 6 mm end mill, or drill and mill."
+    }
+  ],
+  "flags": [
+    "Spindle: the source runs 16,000 to 18,000 rpm on a gantry router; on a VF-2 the cap is 8,100 rpm, so feeds must come down with it.",
+    "The source uses only a 6 mm end mill; a larger end mill or face mill for facing and roughing is faster and acceptable.",
+    "Thin pins and narrow gaps between islands limit tool size; check minimum gap against the tool."
+  ],
+  "human_reference": "reference/p-05-rptu-round-pocket-pins/",
+  "licence": "CC BY 4.0",
+  "attribution": "Part 9 of \"Benchmark Dataset of 10 Multi-Feature Models for Single-Setup 3-Axis Milling\" by Marius Schmitz, Jan Mertes, Felix Schillinger, Marcel Wagner (RPTU Kaiserslautern-Landau), Zenodo 2025, https://doi.org/10.5281/zenodo.17035762, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+}

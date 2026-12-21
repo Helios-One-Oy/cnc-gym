@@ -1,0 +1,18 @@
+{
+  "units": "inch",
+  "stock": null,
+  "stock_note": "Not stated in the source.",
+  "setups": [
+    {
+      "name": "OP1",
+      "wcs": "G54",
+      "nc": [
+        "nc/PLATE-1.nc"
+      ],
+      "zero": "Not documented. From the program: Z0 is the faced top; XY zero sits near one corner of the plate with the part in -Y.",
+      "rotation": null,
+      "translation": null
+    }
+  ],
+  "transform_note": "Not established."
+}

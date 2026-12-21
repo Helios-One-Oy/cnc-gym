@@ -1,0 +1,61 @@
+{
+ "id": "e-01-mounting-plate",
+ "name": "Mounting plate",
+ "tier": "easy",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 25,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "6.00 x 4.00 x .500",
+ "bounding_box_in": [
+  6.0,
+  4.0,
+  0.5
+ ],
+ "bounding_box_mm": [
+  152.4,
+  101.6,
+  12.7
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "top face, .500 thick",
+   "tolerance": ".500 ±.005"
+  },
+  {
+   "feature_id": "F02",
+   "type": "through_hole",
+   "qty": 4,
+   "key_dims": "Ø.281 thru (1/4 clearance)",
+   "location": "X±2.625 Y±1.625 (.375 from edges)"
+  },
+  {
+   "feature_id": "F03",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "1/4-20 UNC-2B thru",
+   "location": "X±.750 Y±.750"
+  },
+  {
+   "feature_id": "F04",
+   "type": "counterbore",
+   "qty": 4,
+   "key_dims": "Ø.281 thru, cbore Ø.438 x .250 deep (1/4 SHCS)",
+   "location": "X±2.000 Y±1.000"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

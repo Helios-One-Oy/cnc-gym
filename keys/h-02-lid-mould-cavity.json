@@ -1,0 +1,60 @@
+{
+ "id": "h-02-lid-mould-cavity",
+ "tier": "hard",
+ "source": "synthetic",
+ "difficulty": "Mould 3D surfaces: drafted walls, spherical floor, R.125 blend, .0002 scallop, in P20 at 30 HRC",
+ "stock": "P20 pre-hard plate, saw-cut or pre-ground blank 5.25 x 3.75 x 1.625 (or a ground blank 5.00 x 3.50 x 1.560).",
+ "setups_min": 2,
+ "expected_setups": [
+  "Op1: vise, bottom up: face bottom, drill and tap the 4 x 5/16-18, drill the pin holes part depth if wanted.",
+  "Op2: vise on parallels, top up, located on the finished bottom: face the parting face with a light finish pass, rough the cavity, semi-finish, finish all moulding surfaces, finish the Ø.5000 pin holes."
+ ],
+ "setup_notes": [
+  "Cavity and pin holes in one setup so the cavity is located to the pins."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "intended_process": "Face mill both sides, last pass on the parting face .005-.010 deep for flatness.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "intended_process": "Rough: Ø.500 or Ø.375 bull nose (R.030) adaptive in Z steps, leave .015-.020; rest-rough with a Ø.250 bull or ball; semi-finish with a Ø.250 ball leaving .005. Finish: drafted walls with a Z-level (waterline) pass of a Ø.250 or Ø.1875 ball at a step-down that gives .0002 scallop on the 3° walls; spherical floor with a parallel or scallop (constant stepover) pass of a Ø.250 ball at about .010 stepover (scallop h = r - sqrt(r^2 - (s/2)^2) <= .0002 for r=.125 gives s <= .014); R.125 fillets with a Ø.1875 or Ø.125 ball pencil/rest pass (tool radius must be smaller than R.125). Steep/shallow split around 30-45°. Cutting data for P20 at 30 HRC with carbide: about 400-500 SFM, chip load reduced with radial chip thinning.",
+   "acceptable_alternatives": [
+    "Ø.1875 ball for the whole finish at proportionally smaller stepover.",
+    "Bull nose for the floor semi-finish."
+   ],
+   "not_acceptable": [
+    "Flat end mill Z-level finishing of the drafted walls or floor (steps, no 3D finish).",
+    "A Ø.250 ball (R.125) as the only tool in the R.125 fillet (tool radius equal to the fillet radius: full contact, chatter, no clean-up margin).",
+    "Stepovers that give scallop above .0002 (for example .030-.050 with a Ø.250 ball).",
+    "Breaking the cavity edge at the parting face."
+   ]
+  },
+  {
+   "feature_id": "F03",
+   "intended_process": "Spot, drill 31/64, ream Ø.5000 in Op2 (same setup as the cavity).",
+   "acceptable_alternatives": [
+    "Interpolate and bore with a boring head."
+   ],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "intended_process": "Op1: spot, drill F (.257) x .65, tap 5/16-18 x .50 (spiral point, rigid tap); P20 at 30 HRC taps fine with a cut tap at reduced speed.",
+   "acceptable_alternatives": [
+    "Thread mill (TM-MF-0.235-18TPI fits a 5/16-18)."
+   ],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Scallop .0002 needs a long finish cycle in P20: estimate the cycle time of the finish passes and say it.",
+  "Ask whether the moulder will polish (Ra target) or wants EDM texture; the plan leaves the model size."
+ ],
+ "grading_notes": [
+  "The central judgement: right ball sizes for each region (fillet radius limits the ball), a stepover computed from the scallop requirement, steep/shallow strategy for the drafted walls, and P20 cutting data."
+ ]
+}

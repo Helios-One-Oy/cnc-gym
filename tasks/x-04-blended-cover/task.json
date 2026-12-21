@@ -1,0 +1,63 @@
+{
+ "id": "x-04-blended-cover",
+ "name": "Blended instrument cover",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 5,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "4.00 x 3.00 x 1.250",
+ "bounding_box_in": [
+  4.0,
+  3.0,
+  1.25
+ ],
+ "bounding_box_mm": [
+  101.6,
+  76.2,
+  31.75
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Blended surfaces: Ra 63 µin, no visible steps; scallop height .0005 max.",
+  "Dome on the boss: spherical R.500."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "profile",
+   "key_dims": "4.00 x 3.00 outside, vertical corners R.500"
+  },
+  {
+   "feature_id": "F02",
+   "type": "fillet",
+   "key_dims": "R.375 convex blend on all top outer edges, running into the R.500 corners"
+  },
+  {
+   "feature_id": "F03",
+   "type": "pocket",
+   "key_dims": "2.500 x 1.500 x .600 deep, wall corners R.375, floor fillet R.188, top edge round R.060"
+  },
+  {
+   "feature_id": "F04",
+   "type": "boss",
+   "key_dims": "Ø.750 boss in the pocket, .15 straight then spherical R.500 dome (top Z≈.97)"
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "10-32 UNF-2B x .38 deep, drill #21 x .50",
+   "location": "bottom X±1.500 Y±1.000"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

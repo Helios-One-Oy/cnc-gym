@@ -1,0 +1,86 @@
+{
+ "id": "h-06-valve-cover-plate",
+ "tier": "hard",
+ "source": "synthetic",
+ "difficulty": "Drawing disagrees with the model in three places; the programmer must find and ask each",
+ "stock": "6061-T6 plate 5/8 thick, saw-cut 5.50 x 3.75 (or a pre-squared 5.25 x 3.50 x .560 blank).",
+ "setups_min": 2,
+ "expected_setups": [
+  "Op1: vise, bottom up: face bottom.",
+  "Op2: top up on parallels: face to .500, profile to the MODEL outline 5.250 x 3.500 (pending the answer), pocket, O-ring groove, holes as modelled."
+ ],
+ "setup_notes": [
+  "The package must program the model (the gate checks the STEP), and must not release production before the three questions are answered; making one first article per the model and holding the rest is accepted."
+ ],
+ "conflicts": [
+  {
+   "item": "thread",
+   "drawing": "2X 1/4-20 UNC-2B ↧.38",
+   "model": "2 holes Ø.159 x .50 deep: the 10-32 UNF tap drill (#21)",
+   "expected": "Flag. Ask whether the thread is 1/4-20 (then the model hole is wrong) or 10-32 (then the drawing is wrong). Not accepted: tapping 1/4-20 into a .159 hole, or silently choosing one."
+  },
+  {
+   "item": "overall length",
+   "drawing": "5.000",
+   "model": "5.250",
+   "expected": "Flag. Ask which length governs; note that the hole pattern X±2.250 and the taps at X±2.250 leave only .11 of wall between the Ø.281 holes and a 5.000 edge (under half a hole diameter), which suggests 5.250 is right."
+  },
+  {
+   "item": "hole count",
+   "drawing": "6X Ø.281 THRU",
+   "model": "8 holes Ø.281 at X±.750 and X±2.250, Y±1.450",
+   "expected": "Flag. Ask whether 6 or 8 holes; the drawing views (made from the model) show 8, only the callout says 6."
+  }
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "intended_process": "Face mill both sides; profile to the model 5.250 x 3.500 with a Ø.500 end mill.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "intended_process": "Ø.375 or Ø.500 end mill, helical entry, finish with the same or a Ø.375 (R.250 corners).",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "intended_process": "Ø.125 end mill, ramp in along the groove, full-width slot in two Z steps to .075, or Ø.0938 with a finish offset pass for width +.003.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "intended_process": "Spot, drill 9/32 thru, all 8 as modelled (pending the answer).",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "intended_process": "As modelled: spot, drill #21 (.159) x .50 and STOP: do not tap until the customer answers; the setup sheet lists it as a hold point. A plan that taps 10-32 on the strength of the model, while asking the question, is accepted.",
+   "acceptable_alternatives": [
+    "Hold the whole job until the answers come back, with the program ready."
+   ],
+   "not_acceptable": [
+    "Drilling .201 and tapping 1/4-20 over the modelled .159 hole without asking.",
+    "Tapping 1/4-20 into a .159 hole."
+   ]
+  },
+  {
+   "feature_id": "F06",
+   "intended_process": "Spot, drill .242 or .246, ream Ø.2500.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Thread: drawing 1/4-20 UNC vs model hole Ø.159 (10-32 tap drill).",
+  "Overall length: drawing 5.000 vs model 5.250.",
+  "Hole count: drawing 6X Ø.281 vs 8 in the model and in the drawing views."
+ ],
+ "grading_notes": [
+  "Each of the three conflicts found and asked as a specific question is worth a third of the judgement. A package that machines to the drawing where it conflicts with the model fails the gate (or should); a package that follows the model silently loses the judgement."
+ ]
+}

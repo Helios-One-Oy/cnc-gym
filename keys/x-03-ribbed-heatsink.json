@@ -1,0 +1,49 @@
+{
+ "id": "x-03-ribbed-heatsink",
+ "tier": "hard",
+ "source": "synthetic",
+ "stock": "Saw-cut 6061-T6 block 4.25 x 3.25 x 1.40",
+ "expected_setups": [
+  "Op1: vise, bottom up, full grip on the solid block: face bottom, outside profile as deep as the grip allows, 8-32 holes",
+  "Op2: flip; best: bolt the part through its four 8-32 holes to a fixture plate (no clamping across the thin outer walls); also accepted: vise gripping the solid X end walls or only the lower base with step jaws; face top to 1.250, finish outside, ribs"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Face mill both sides",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "slot",
+   "intended_process": "Ø.1875 3-flute necked long-reach end mill (reach ≥1.05): trochoidal/adaptive or centreline roughing in Z levels leaving .010-.015 per side, then finish walls in Z steps from the top so each rib is finished while still supported by uncut material below (alternate sides, equal stock both sides of each rib); a short Ø.125 rough first is also fine. Not acceptable: a Ø.250 tool plunged/full-slotted to size, or finishing full depth in one pass",
+   "acceptable_alternatives": [],
+   "not_acceptable": [
+    "Not acceptable: a Ø.250 tool plunged/full-slotted to size, or finishing full depth in one pass"
+   ]
+  },
+  {
+   "feature_id": "F03",
+   "type": "rib",
+   "intended_process": "Formed by F02 finishing; light radial (.005-.010), climb, high rpm, sharp tool; measure rib thickness at top and root",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "intended_process": "Op1: spot, drill #29 x .50, tap 8-32 x .375",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  ".060 ribs 1.000 tall (16:1): finish in Z steps while the rib is still supported.",
+  "Second-side work holding must not clamp across the thin outer walls."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

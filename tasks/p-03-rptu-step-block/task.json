@@ -1,0 +1,54 @@
+{
+  "id": "p-03-rptu-step-block",
+  "name": "Block with a raised square pad and four blind holes",
+  "tier": "easy",
+  "source": "public-real",
+  "material": "Aluminium (not stated in the source record; the related paper used AlCu4MgSi for part 8)",
+  "quantity": 1,
+  "units": {
+    "design": "mm",
+    "step_file": "mm"
+  },
+  "bounding_box_mm": [
+    80,
+    80,
+    50
+  ],
+  "default_tolerance": "±0.1 mm (CNC Gym assumption; the source gives no tolerances)",
+  "notes": [
+    "No drawing is published. Dimensions come from the model.",
+    "Model origin is as published: X and Y centred on the part.",
+    "The outer sides of the block are the blank sides and need no machining. The blank is 80 x 80 x 50 mm per the source record."
+  ],
+  "features": [
+    {
+      "feature_id": "F01",
+      "type": "face",
+      "key_dims": "top face, part top 50 mm above the bottom"
+    },
+    {
+      "feature_id": "F02",
+      "type": "raised pad",
+      "key_dims": "square pad 4 mm high (top Z52, shoulder Z48 in model coordinates)"
+    },
+    {
+      "feature_id": "F03",
+      "type": "blind holes",
+      "qty": 4,
+      "key_dims": "Ø10 mm, 7 mm deep from the pad top, flat bottom"
+    }
+  ],
+  "licence": "CC BY 4.0",
+  "attribution": "Part 3 of \"Benchmark Dataset of 10 Multi-Feature Models for Single-Setup 3-Axis Milling\" by Marius Schmitz, Jan Mertes, Felix Schillinger, Marcel Wagner (RPTU Kaiserslautern-Landau), Zenodo 2025, https://doi.org/10.5281/zenodo.17035762, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+  "changes": "part.step is the published 3.step, byte for byte. Task text and preview are CNC Gym work.",
+  "bounding_box_min_mm": [
+    -40,
+    -40,
+    2
+  ],
+  "bounding_box_max_mm": [
+    40,
+    40,
+    52
+  ]
+}

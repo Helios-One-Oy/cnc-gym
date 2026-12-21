@@ -1,0 +1,72 @@
+{
+ "id": "h-10-obround-pump-adapter",
+ "tier": "hard",
+ "source": "synthetic",
+ "difficulty": "Datum transfer: bottom features within Ø.002 of a top bore on a part with no square edges",
+ "stock": "6061-T6 plate 1.0 thick, saw-cut 5.25 x 3.25 (7/8 plate leaves only about .10 to grip in Op1).",
+ "setups_min": 2,
+ "expected_setups": [
+  "Op1: vise on parallels, top up, grip the lower .15-.20 of the stock: face top (A), finish datum bore B (drill + ream Ø.7500 or bore) and datum slot C through, drill and tap the 4 x 1/4-20 through, profile the obround outline to below the finished bottom (into the extra stock).",
+  "Op2: flip, bottom up, located on B and C: fixture plate with a Ø.750 round locating pin in B and a diamond (relieved) pin or a .375 key in C, part pulled down with screws from under the plate into the 4 x 1/4-20 holes (or toe clamps on the face); face the bottom to .750 ±.001, spigot recess F06, dowel holes F07, taps F08. Accepted: vise with soft jaws bored to the obround and the WCS set by probing B (X/Y origin) and C (rotation, G68 or rotated offsets), with the probe data logged per part."
+ ],
+ "setup_notes": [
+  "Not accepted: Op2 located on the vise fixed jaw, a stop and the round ends (no flat edge exists in X; the outline tolerance alone uses the .002).",
+  "Not accepted: B or C left unfinished in Op1, or finished in Op2 after the flip."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "intended_process": "Face top in Op1; bottom to .750 ±.001 in Op2 with a finish pass .005-.010 deep, check thickness at four points.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "intended_process": "Op1: Ø.500 end mill profile in step-downs to Z-.02 below the final bottom.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "intended_process": "Op1: spot, drill 23/32 (.7188), ream RM-0.7500, or helical + boring head BH-0.500-1.000.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "intended_process": "Op1: Ø.250 end mill, helical or ramp entry, rough, then finish the walls with a contour pass to .3750 +.0008 (wear comp, gauge pin).",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "intended_process": "Op1: spot, drill #7 thru, tap 1/4-20 thru.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F06",
+   "intended_process": "Op2: Ø.500 end mill helical entry, rough and finish Ø2.000 x .200 flat floor (or BH-1.000-3.000 finish).",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F07",
+   "intended_process": "Op2: spot, drill .242 x .45, ream Ø.2500 x .40.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F08",
+   "intended_process": "Op2: spot, drill #21 x .55, tap 10-32 x .40.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Say how Op2 finds B and C, how the transfer error is checked on the first part (for example an indicator swept around the recess from a pin in bore B), and the fixture you build."
+ ],
+ "grading_notes": [
+  "The central judgement: Op2 is located from B and C, never from the outline. The fixture-plate pins or probing both count."
+ ]
+}

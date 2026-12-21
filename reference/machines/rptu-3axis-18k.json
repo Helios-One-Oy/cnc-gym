@@ -1,0 +1,22 @@
+{
+ "schema": "cncgym.machine/1",
+ "name": "3-axis mill, 18,000 rpm (RPTU benchmark parts)",
+ "type": "3-axis vertical machining center",
+ "control": "LinuxCNC-style G-code (Fusion 360 generic post)",
+ "units": "inch",
+ "travel_in": {
+  "x": 30,
+  "y": 16,
+  "z": 20
+ },
+ "max_rpm": 18000,
+ "tool_numbers": [
+  1,
+  99
+ ],
+ "max_tool_diameter_in": 3.5,
+ "max_tool_length_in": 11,
+ "max_cutting_feed_ipm": 650,
+ "max_rapid_ipm": 1000,
+ "note": "For gating reference/p-03 to p-05 only. The source record says a three-axis machine and the programs call up to S18000. Travels, tool and feed limits are not published for it; the VF-2 figures stand in. Not the CNC Gym shop machine."
+}

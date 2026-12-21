@@ -1,0 +1,77 @@
+{
+ "id": "x-02-ss-flange",
+ "tier": "hard",
+ "source": "synthetic",
+ "stock": "304 SS plate saw-cut 5.25 x 5.25 x 1.375 (or Ø5.25 round bar cut 1.375 long)",
+ "expected_setups": [
+  "Op1 (VMC): bottom up; face bottom, face O-ring groove, bolt holes, rough bore thru",
+  "Op2 (VMC): flip, bolt through the 6 bolt holes to a fixture plate, locate on the rough bore; face top to height, profile hub and flange OD, finish bore, chamfers"
+ ],
+ "setup_notes": [
+  "Turning OD/hub/bore/groove on a lathe and milling only the bolt holes is an accepted alternative"
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Face mill with carbide inserts for stainless, constant engagement, no dwell",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "step",
+   "intended_process": "Op2: contour with Ø.500-.750 carbide end mill (roughing + finish pass) full .500 depth, part bolted through the bolt holes to a fixture plate so the OD is clear",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "boss",
+   "intended_process": "Op2: rough around hub with adaptive toolpath (carbide end mill, stainless grade), finish hub wall and flange top face",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "fillet",
+   "intended_process": "Finish hub profile with a Ø.500 bull nose end mill with .060 corner radius (corner radius forms the fillet)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "through_hole",
+   "intended_process": "Rough by helical interpolation (or drill + interpolate) to ~Ø1.470; semi-finish; finish with a fine boring head to size, sharp carbide insert, flood coolant, no dwell (304 work-hardens)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F06",
+   "type": "chamfer",
+   "intended_process": "Chamfer mill, circular interpolation / contour, each side in its setup",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F07",
+   "type": "through_hole",
+   "intended_process": "Spot drill, drill 13/32 carbide or cobalt drill thru at stainless speeds (steady feed, no dwell, coolant)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F08",
+   "type": "slot",
+   "intended_process": "Op1: Ø.125 carbide end mill, circular interpolation: rough centreline at full depth in 2 passes, then finish ID and OD walls to size",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Round part with a coaxial hub and bore: turning on a lathe is a reasonable alternative to state.",
+  "304 work-hardens: no dwell, steady feed, coolant."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

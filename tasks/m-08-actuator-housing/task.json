@@ -1,0 +1,61 @@
+{
+ "id": "m-08-actuator-housing",
+ "name": "Actuator housing",
+ "tier": "medium",
+ "source": "catalogue",
+ "material": "6061-T6 aluminum",
+ "quantity": 5,
+ "units": {
+  "design": "mm (metric drawing)",
+  "step_file": "mm, origin at top-face centre, +Z up, part occupies Z -70..0"
+ },
+ "size": "80 x 80 x 70 mm (3.150 x 3.150 x 2.756 in)",
+ "bounding_box_in": [
+  3.1496,
+  3.1496,
+  2.7559
+ ],
+ "bounding_box_mm": [
+  80.0,
+  80.0,
+  70.0
+ ],
+ "default_tolerance": "±0.127 mm (±.005 in) unless noted",
+ "notes": [
+  "No chamfers or edge breaks unless specified; remove burrs only.",
+  "Metric part: all dimensions in mm; inch values in brackets are conversions. STEP in mm, origin X0 Y0 Z0 at the centre of the top face, +Z up; the part occupies X/Y -40..40, Z -70..0.",
+  "The 80 x 80 x 70 outside faces (four sides, top, bottom) carry no machining requirement; as-supplied finish is acceptable. The Ø12 islands in the side pockets stay flush with the side faces.",
+  "The Ø14 blind holes are flat-bottomed at Z-8."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "counterbore",
+   "key_dims": "Ø50 x 6 deep [Ø1.969 x 0.236], flat floor at Z-6",
+   "location": "top face, concentric X0 Y0"
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "key_dims": "Ø44 [Ø1.732] to total depth 22 [0.866] from Z0, flat floor at Z-22",
+   "location": "top, concentric X0 Y0, below F01"
+  },
+  {
+   "feature_id": "F03",
+   "type": "blind_hole",
+   "qty": 4,
+   "key_dims": "Ø14 x 8 deep [Ø0.551 x 0.315], flat bottom",
+   "location": "top face, X±28 Y±28"
+  },
+  {
+   "feature_id": "F04",
+   "type": "pocket",
+   "qty": 4,
+   "key_dims": "48 wide x 40 high [1.890 x 1.575], corner R8 [R0.315], 8 deep [0.315], flat floor; Ø12 [Ø0.472] round island left flush with the side face",
+   "location": "each side face ±X, ±Y: centred horizontally, centre Z-34 (Z -54..-14); floors at X/Y ±32; island on the pocket centre"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

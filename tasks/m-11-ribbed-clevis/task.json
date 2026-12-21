@@ -1,0 +1,81 @@
+{
+ "id": "m-11-ribbed-clevis",
+ "name": "Ribbed clevis",
+ "tier": "medium",
+ "source": "catalogue",
+ "material": "6061-T6 aluminum",
+ "quantity": 5,
+ "units": {
+  "design": "mm (metric drawing)",
+  "step_file": "mm, origin at top-face centre, +Z up, part occupies Z -70..0"
+ },
+ "size": "80 x 80 x 70 mm (3.150 x 3.150 x 2.756 in)",
+ "bounding_box_in": [
+  3.1496,
+  3.1496,
+  2.7559
+ ],
+ "bounding_box_mm": [
+  80.0,
+  80.0,
+  70.0
+ ],
+ "default_tolerance": "±0.127 mm (±.005 in) unless noted",
+ "notes": [
+  "No chamfers or edge breaks unless specified; remove burrs only.",
+  "Metric part: all dimensions in mm; inch values in brackets are conversions. STEP in mm, origin X0 Y0 Z0 at the centre of the top face, +Z up; the part occupies X/Y -40..40, Z -70..0.",
+  "The square base 80 x 80 x 16 (Z -70..-54: four sides and bottom) and the top face Z0 carry no machining requirement; as-supplied finish is acceptable.",
+  "Angular tolerance ±0.2°.",
+  "No coaxiality tolerance is given for the two pin bores; the general tolerance applies."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "profile",
+   "key_dims": "upper envelope 72 (X) x 68 (Y) [2.835 x 2.677], Z -54..0; inset 4 mm on X sides, 6 mm on Y sides",
+   "location": "centred X0 Y0 on the base"
+  },
+  {
+   "feature_id": "F02",
+   "type": "step",
+   "key_dims": "flange top face Z-54 (4 mm shelf on X sides, 6 mm on Y sides)",
+   "location": "Z-54"
+  },
+  {
+   "feature_id": "F03",
+   "type": "slot",
+   "key_dims": "open clevis channel 28 wide x 24 deep [1.102 x 0.945], through both Y ends, flat floor Z-24, sharp floor corners; leaves two 22 mm [.866] ears",
+   "location": "X -14..14, Y -34..34"
+  },
+  {
+   "feature_id": "F04",
+   "type": "through_hole",
+   "qty": 2,
+   "key_dims": "Ø16 [Ø0.630] pin bore through each 22 mm ear into the channel, axis along X",
+   "location": "Y0 Z-14 (Z -22..-6; bore bottom 2 mm above the channel floor), both ears, coaxial"
+  },
+  {
+   "feature_id": "F05",
+   "type": "counterbore",
+   "key_dims": "Ø22 x 3 deep [Ø0.866 x 0.118], flat floor at X-33, on the -X pin bore only",
+   "location": "-X face, coaxial with the pin bore (Y0 Z-14); 3 mm from the top face"
+  },
+  {
+   "feature_id": "F06",
+   "type": "pocket",
+   "qty": 4,
+   "key_dims": "vertical capsule 16 (Y) x 28 (Z) [0.630 x 1.102], full R8 ends, 8 deep [0.315], flat floor at X±28; leaves 4 mm [.157] outer webs to the Y faces and a 28 mm rib between the pair",
+   "location": "X=±36 faces, centres Y±22 Z-30 (Z -44..-16)"
+  },
+  {
+   "feature_id": "F07",
+   "type": "blind_hole",
+   "qty": 2,
+   "key_dims": "Ø16 x 16 deep [Ø0.630 x 0.630], flat bottom at Y±18",
+   "location": "Y=±34 end faces, X0 Z-40 (Z -48..-32; 8 mm below the channel floor, 6 mm above the flange)"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

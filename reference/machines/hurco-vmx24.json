@@ -1,0 +1,22 @@
+{
+ "schema": "cncgym.machine/1",
+ "name": "Hurco VMX24 (NIST/MTC plate)",
+ "type": "3-axis vertical machining center",
+ "control": "Hurco NC (Fanuc-style G-code)",
+ "units": "inch",
+ "travel_in": {
+  "x": 24,
+  "y": 20,
+  "z": 24
+ },
+ "max_rpm": 12000,
+ "tool_numbers": [
+  1,
+  24
+ ],
+ "max_tool_diameter_in": 3.5,
+ "max_tool_length_in": 11,
+ "max_cutting_feed_ipm": 650,
+ "max_rapid_ipm": 1000,
+ "note": "For gating reference/p-02 only. The source package lists a Hurco VMX24; the program calls S12000. Travels X 24, Y 20, Z 24 in and 12,000 rpm from Hurco's VMX24 listing; tool and feed limits are VF-2 stand-ins. Not the CNC Gym shop machine."
+}

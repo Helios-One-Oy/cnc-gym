@@ -1,0 +1,46 @@
+{
+ "id": "m-04-dovetail-tslot-base",
+ "tier": "medium",
+ "source": "synthetic",
+ "stock": "Pre-squared 6061-T6 blank 5.00 x 3.00 x 1.530 (XY at finish size, bottom finished)",
+ "expected_setups": [
+  "Op1: vise, bottom up on parallels clear of the slot, gripping the 3.00 sides: T-slot (throat, then head with a T-slot cutter entering from the open end)",
+  "Op2: flip, top up: face to 1.500, dovetail (rough centre, then dovetail cutter on both walls), tapped holes"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Face mill, finish pass",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "slot",
+   "intended_process": "Rough the centre channel with a Ø.750 end mill (or Ø.500 in two passes) to .370 deep, finish floor; then a 60° dovetail cutter (Ø1.00-1.25) side-cuts each angled wall, entering from the open end, rough + finish pass per wall, measure over pins",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "slot",
+   "intended_process": "Rough and finish the throat with a Ø.500 end mill to .500 depth (walls finished to .562); then cut the head with a T-slot cutter (Ø1.000 x .375 wide, or a smaller Ø.875 x .250 cutter in two levels plus side passes) entering from the open end, conservative chip load; never try to form the head with an end mill",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "intended_process": "Spot, drill #7 (.201) x .65, tap 1/4-20 x .50",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "The dovetail and the T-slot head need a dovetail cutter and a T-slot cutter; an end mill cannot form them. If the crib lacks one, say so."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

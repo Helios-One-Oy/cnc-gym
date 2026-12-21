@@ -1,0 +1,37 @@
+{
+  "id": "p-04-rptu-freeform-pocket",
+  "tier": "medium",
+  "source": "public-real",
+  "basis": "Based on the published Fusion 360 program 7.ngc from the same Zenodo record: one setup, one 6 mm flat end mill (T1) for every operation, facing 1 mm off the top, then adaptive clearing, pockets and contours, S16000 to S18000, feeds 333 to 2000 mm/min, no coolant. A senior programmer on a VF-2 would keep the single setup but not the single tool; the alternatives below are CNC Gym judgement.",
+  "stock": "Aluminium block 80 x 80 x 53 mm or taller (the source record says 50 mm, but the model is 52 mm tall), sides used as is. The source program faces 1 mm off the top (Z0 at the stock top, part top at Z-1), so the blank must stand at least 1 mm above the model top.",
+  "expected_setups": [
+    "One setup: 6 in vise, block on parallels, top up, about 8 to 15 mm of grip below the deepest feature. Z0 on the stock top or the finished top, XY on the block centre or a corner (the source used a corner)."
+  ],
+  "features": [
+    {
+      "feature_id": "F01",
+      "intended_process": "Face 1 mm."
+    },
+    {
+      "feature_id": "F02",
+      "intended_process": "Adaptive clear and finish with an end mill no larger than the smallest inside corner radius allows."
+    },
+    {
+      "feature_id": "F03",
+      "intended_process": "Adaptive clear with a 6 mm or smaller end mill, finish the freeform wall with a 2D contour (the wall is vertical with a B-spline outline), corner radius checked against the tool."
+    },
+    {
+      "feature_id": "F04",
+      "intended_process": "Ø6 holes: spot and drill Ø6, or plunge/helix with a smaller end mill. Plunging a 6 mm flat end mill (as the source did) works but leaves a poor hole."
+    }
+  ],
+  "flags": [
+    "Spindle: the source runs 16,000 to 18,000 rpm on a gantry router; on a VF-2 the cap is 8,100 rpm, so feeds must come down with it.",
+    "The source uses only a 6 mm end mill; a larger end mill or face mill for facing and roughing is faster and acceptable.",
+    "Check the smallest concave radius on the freeform outline against the tool radius.",
+    "The blank height in the record (50 mm) contradicts the model (52 mm tall): say so and use a blank of at least 53 mm."
+  ],
+  "human_reference": "reference/p-04-rptu-freeform-pocket/",
+  "licence": "CC BY 4.0",
+  "attribution": "Part 7 of \"Benchmark Dataset of 10 Multi-Feature Models for Single-Setup 3-Axis Milling\" by Marius Schmitz, Jan Mertes, Felix Schillinger, Marcel Wagner (RPTU Kaiserslautern-Landau), Zenodo 2025, https://doi.org/10.5281/zenodo.17035762, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+}

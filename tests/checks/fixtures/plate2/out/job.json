@@ -1,0 +1,36 @@
+{
+ "units": "inch",
+ "material": "6061-T6",
+ "stock": {
+  "min": [
+   0,
+   0,
+   0
+  ],
+  "max": [
+   3,
+   2,
+   0.55
+  ]
+ },
+ "setups": [
+  {
+   "name": "OP1",
+   "wcs": "G54",
+   "nc": [
+    "nc/O1001.nc"
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    -0.5
+   ],
+   "min_tool_z": -0.75
+  }
+ ]
+}

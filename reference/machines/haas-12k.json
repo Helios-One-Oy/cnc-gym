@@ -1,0 +1,22 @@
+{
+ "schema": "cncgym.machine/1",
+ "name": "Haas vertical mill, 12,000 rpm spindle (NIST D2MI bracket)",
+ "type": "3-axis vertical machining center",
+ "control": "Haas (Fanuc-style G-code)",
+ "units": "inch",
+ "travel_in": {
+  "x": 30,
+  "y": 16,
+  "z": 20
+ },
+ "max_rpm": 12000,
+ "tool_numbers": [
+  1,
+  20
+ ],
+ "max_tool_diameter_in": 3.5,
+ "max_tool_length_in": 11,
+ "max_cutting_feed_ipm": 650,
+ "max_rapid_ipm": 1000,
+ "note": "For gating reference/p-01 only. The programs are Haas dialect and call S12000. The VF-2 figures stand in for everything the package does not state. Not the CNC Gym shop machine."
+}

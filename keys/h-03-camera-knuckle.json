@@ -1,0 +1,105 @@
+{
+ "id": "h-03-camera-knuckle",
+ "tier": "hard",
+ "source": "synthetic",
+ "difficulty": "Six orientations including a 30° face with holes normal to it on a 3-axis mill",
+ "stock": "6061-T6 square bar 2-1/4 x 2-1/4, saw-cut 3.25 long.",
+ "setups_min": 6,
+ "expected_setups": [
+  "Op1: vise, square the block: face bottom (A), bottom holes F06/F07 (the dowel holes F07 here or after the block is to size).",
+  "Op2: flip, top up on parallels: face top to 2.000, pocket F05.",
+  "Op3: on the -X end (B) up: face end to length, F08 and F09.",
+  "Op4: +Y side up: face Y to width if not done, F10.",
+  "Op5: -Y side up: slot F11.",
+  "Op6: part tilted 30° so that face D is horizontal: A seated on the shop's 30° angle block in the vise, B against the work stop, part and block indicated: face D (rough it earlier as a step-down staircase if wanted), drill/ream the two Ø.1875 holes, drill and tap the 1/4-20, all normal to D."
+ ],
+ "setup_notes": [
+  "Order may vary: the +X end needs no feature but the block must be to length before D is located. The squaring can be done in Op1-Op4 as the faces come up. Six setups is the minimum on a 3-axis mill; seven is fine.",
+  "D may be roughed in Op2 with a flat end mill as a Z-level staircase (leave .02-.03) and finished in Op6, or machined entirely in Op6.",
+  "Not accepted: holes on D drilled vertically in the flat orientation (not normal to D); D made only as a ball-mill 3D surface in Op2 with the holes skipped or drilled at 30° off; claims of 3+2 or a 4th axis (the machine is 3-axis)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "intended_process": "Face mill each face as it comes up; hold 3.000 x 2.000 x 2.000 ±.002.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "intended_process": "In the tilted setup (Op6) face D with an end mill or face mill flat, leaving the 30° angle to the angle block. In the setup, sweep D with the dial indicator on the spindle: it must read level. On the finished part, rest A on the 30° angle block on the granite plate and sweep D with the indicator on the height gauge: ±0°10' is about .004 over the 1.44 slope.",
+   "acceptable_alternatives": [
+    "Staircase rough in Op2, finish in Op6."
+   ],
+   "not_acceptable": [
+    "Finishing D as a 3D surface with a ball end mill only (scallops; holes cannot then be normal unless tilted anyway)."
+   ]
+  },
+  {
+   "feature_id": "F03",
+   "intended_process": "Op6: spot, drill #13 (.185) or .182 x .45, ream Ø.1875 x .375 (RM-0.1875).",
+   "acceptable_alternatives": [
+    "Drill .1820 then ream."
+   ],
+   "not_acceptable": [
+    "Drilled-only holes at Ø.1875 (no ream for +.0005 tolerance)."
+   ]
+  },
+  {
+   "feature_id": "F04",
+   "intended_process": "Op6: spot, drill #7 (.201) x .65, tap 1/4-20 x .50 normal to D.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "intended_process": "Op2: helical entry, Ø.250 end mill rough and finish (R.125 corners), or Ø.375 rough + Ø.1875 finish.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F06",
+   "intended_process": "Op1: spot, drill #21 (.159) x .55, tap 10-32 x .40.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F07",
+   "intended_process": "Op1: spot, drill .182, ream Ø.1875 x .375.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F08",
+   "intended_process": "Op3: spot, drill #7 x .65, tap 1/4-20 x .50.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F09",
+   "intended_process": "Op3: spot, drill #29 (.136) x .40, tap 8-32 x .30.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F10",
+   "intended_process": "Op4: spot, drill #21 x .55, tap 10-32 x .40.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F11",
+   "intended_process": "Op5: Ø.250 or Ø.375 end mill, ramp entry, rough and finish to .375 wide with full-radius ends.",
+   "acceptable_alternatives": [
+    "Ø.375 end mill straight plunge/ramp along the slot with a finish pass."
+   ],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "State the 30° setup (the 30° angle block in the vise) and how D is checked (indicator sweep in the setup; angle block, height gauge and indicator on the plate)."
+ ],
+ "grading_notes": [
+  "The central judgement: a tilted setup that makes D horizontal so the holes are drilled normal to it, and a full setup list (six orientations) with sensible locating on finished faces."
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "m-10-finned-support",
+ "name": "Finned support",
+ "tier": "medium",
+ "source": "catalogue",
+ "material": "6061-T6 aluminum",
+ "quantity": 5,
+ "units": {
+  "design": "mm (metric drawing)",
+  "step_file": "mm, origin at top-face centre, +Z up, part occupies Z -70..0"
+ },
+ "size": "80 x 80 x 70 mm (3.150 x 3.150 x 2.756 in)",
+ "bounding_box_in": [
+  3.1496,
+  3.1496,
+  2.7559
+ ],
+ "bounding_box_mm": [
+  80.0,
+  80.0,
+  70.0
+ ],
+ "default_tolerance": "±0.127 mm (±.005 in) unless noted",
+ "notes": [
+  "No chamfers or edge breaks unless specified; remove burrs only.",
+  "Metric part: all dimensions in mm; inch values in brackets are conversions. STEP in mm, origin X0 Y0 Z0 at the centre of the top face, +Z up; the part occupies X/Y -40..40, Z -70..0.",
+  "The square base 80 x 80 x 16 (Z -70..-54: four sides and bottom) and the top face Z0 carry no machining requirement; as-supplied finish is acceptable.",
+  "Angular tolerance ±0.2°.",
+  "Channel floor-to-wall junctions are square (no fillets); channels open through both X ends."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "profile",
+   "key_dims": "upper prism 64 (X) x 72 (Y) [2.520 x 2.835], Z -54..0; inset 8 mm on the X sides, 4 mm on the Y sides (the Y=±36 faces are also the outer faces of the outer fins)",
+   "location": "centred X0 Y0 on the base"
+  },
+  {
+   "feature_id": "F02",
+   "type": "step",
+   "key_dims": "flange top face Z-54 (8 mm shelf on X sides, 4 mm on Y sides)",
+   "location": "Z-54"
+  },
+  {
+   "feature_id": "F03",
+   "type": "slot",
+   "qty": 3,
+   "key_dims": "open channels 16 wide x 18 deep [0.630 x 0.709], through both X ends, flat floor Z-18, square floor corners",
+   "location": "X -32..32; Y -30..-14, -8..8, 14..30"
+  },
+  {
+   "feature_id": "F04",
+   "type": "fin",
+   "qty": 4,
+   "key_dims": "fins 6 thick x 18 high x 64 long [0.236 x 0.709 x 2.520] (result of F01/F03)",
+   "location": "Y -36..-30, -14..-8, 8..14, 30..36; Z -18..0"
+  },
+  {
+   "feature_id": "F05",
+   "type": "pocket",
+   "qty": 2,
+   "key_dims": "horizontal obround 40 x 20 [1.575 x 0.787], full R10 ends, 6 deep [0.236], flat floor at Y±30",
+   "location": "on the Y=±36 faces below the fins, centre X0 Z-37 (X -20..20, Z -47..-27); webs: 9 to channel floor, 7 to flange"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

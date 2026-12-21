@@ -1,0 +1,71 @@
+{
+ "id": "h-05-clevis-yoke",
+ "name": "Clevis yoke",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "1018 cold-rolled steel",
+ "quantity": 6,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "3.50 x 2.00 x 3.000",
+ "bounding_box_in": [
+  3.5,
+  2.0,
+  3.0
+ ],
+ "bounding_box_mm": [
+  88.9,
+  50.8,
+  76.2
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Datum A = bottom face. Datum B = common axis of the two Ø.7500 bores.",
+  "Bores Ø.7500 H7 (+.0008/-.0000), Ra 32, coaxial to each other within Ø.001 (each bore to B).",
+  "Axis B 2.000 ±.001 above A, parallel to A within .001; ear tops R1.000 about B.",
+  "Gap between ears 2.500 +.005/-.000."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "bottom (A), ears outside faces 3.500 overall",
+   "tolerance": "3.500 ±.005"
+  },
+  {
+   "feature_id": "F02",
+   "type": "slot",
+   "key_dims": "gap between ears 2.500 wide, open in Y, down to the base top at Z.625",
+   "tolerance": "2.500 +.005/-.000"
+  },
+  {
+   "feature_id": "F03",
+   "type": "3d_surface",
+   "qty": 2,
+   "key_dims": "ear tops R1.000 about the bore axis"
+  },
+  {
+   "feature_id": "F04",
+   "type": "through_hole",
+   "qty": 2,
+   "key_dims": "Ø.7500 H7 thru each .500 ear, common axis",
+   "location": "axis along X at Y0 Z2.000",
+   "tolerance": "Ø.7500 +.0008/-.0000, coaxial Ø.001, 2.000 ±.001 from A"
+  },
+  {
+   "feature_id": "F05",
+   "type": "counterbore",
+   "qty": 4,
+   "key_dims": "Ø.281 thru, cbore Ø.438 x .280 deep (1/4 SHCS)",
+   "location": "base top, X±.750 Y±.600"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

@@ -1,0 +1,84 @@
+{
+ "id": "x-01-thinwall-housing",
+ "tier": "hard",
+ "source": "synthetic",
+ "stock": "Saw-cut 6061-T6 block 4.25 x 3.25 x 2.20",
+ "expected_setups": [
+  "Op1: vise, bottom up; face bottom, bottom 6-32 holes, profile outside (R.250 corners) as deep as grip allows",
+  "Op2: flip into soft jaws on the finished outside; face top to height, finish remaining outside, deep pocket, top 4-40 holes",
+  "Op3: side features via 3+2 (trunnion/4th axis) or separate vise setups per face (+X, -X, +Y)"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Face mill both sides",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "step",
+   "intended_process": "Ø.500 end mill 2D contour, rough + finish; split height between Op1 and Op2 (or full depth in Op1 if held on a lower tenon/fixture)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "pocket",
+   "intended_process": "Rough with Ø.500 end mill (helical entry, adaptive), leave ≥.030 on the thin walls; finish walls with a Ø.375 R.030 long-reach bull nose in Z step-downs from the top (waterline, climb, light radial .005-.010; the wall stays thick until the final finishing pass at each Z level); finish floor with the same tool",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "intended_process": "Spot drill, drill #43 x .35, tap 4-40 x .25 (or thread mill)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "intended_process": "Op1: spot drill, drill #36 x .35, tap 6-32 x .25",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F06",
+   "type": "through_hole",
+   "intended_process": "Side setup/3+2: helical interpolate with Ø.375 or Ø.500 end mill through the .250 wall (no large drill breaking into the pocket); deburr inside",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F07",
+   "type": "tapped_hole",
+   "intended_process": "Side setup/3+2: spot drill, drill #43 thru wall, tap 4-40 thru",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F08",
+   "type": "through_hole",
+   "intended_process": "Side setup/3+2: spot drill, drill or helical interpolate Ø.375 thru wall",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F09",
+   "type": "through_hole",
+   "intended_process": "Side setup/3+2: helical/circular interpolate with Ø.1875 end mill at light feed (low thrust on the thin wall; avoid a drill punching through); deburr inside",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  ".080 side walls 1.75 deep: deflection and chatter; finish in Z steps.",
+  "Holes through the thin side wall need low thrust; deburr inside.",
+  "Side features need setups on three faces (or a 4th axis)."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "h-08-hose-saddle-clip-qty500",
+ "name": "Hose saddle clip",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 500,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "1.250 x .750 x .500",
+ "bounding_box_in": [
+  1.25,
+  0.75,
+  0.5
+ ],
+ "bounding_box_mm": [
+  31.75,
+  19.05,
+  12.7
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Quantity 500, repeat order expected each quarter. Quote the cycle time per part.",
+  "All faces machined. Burr-free; the saddle edges are hand contact surfaces."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "1.250 x .750 x .500"
+  },
+  {
+   "feature_id": "F02",
+   "type": "slot",
+   "key_dims": "saddle: half round R.1875 along Y, centred at the bottom face",
+   "location": "bottom, X0",
+   "tolerance": "R.1875 ±.002"
+  },
+  {
+   "feature_id": "F03",
+   "type": "through_hole",
+   "qty": 2,
+   "key_dims": "Ø.1695 thru (#8 clearance)",
+   "location": "X±.4375 Y0"
+  },
+  {
+   "feature_id": "F04",
+   "type": "chamfer",
+   "key_dims": ".020 x 45° all top edges"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

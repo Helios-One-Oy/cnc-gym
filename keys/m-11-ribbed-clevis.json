@@ -1,0 +1,82 @@
+{
+ "id": "m-11-ribbed-clevis",
+ "tier": "medium",
+ "source": "catalogue",
+ "stock": "Pre-sized 6061-T6 blank 80 x 80 x 70 mm (3.150 x 3.150 x 2.756 in), all faces finished; the 80 x 80 x 16 base and the ear tops (blank top Z0) stay as supplied; the 72 x 68 upper envelope is milled from the blank",
+ "expected_setups": [
+  "Op1: vise, top up, grip only the 16 mm square base flange (about 10-12 mm in the jaws on parallels; jaw tops at least 3 mm below Z-54 so the tool can finish the flange top), XY zero probed at part centre, Z0 on the blank top; upper envelope 72 x 68 to Z-54, flange top Z-54, through channel",
+  "Op2: +X face up, part on its side, jaws on the ear tops Z0 and the bottom Z-70, parallels under the base flange X face, stop against a base Y face; +X side capsules and +X pin bore",
+  "Op3: -X face up, same holding; -X side capsules, Ø22 counterbore, -X pin bore",
+  "Op4: +Y face up, same holding (jaws Z0/Z-70, stop on a base X face); +Y end port",
+  "Op5: -Y face up; -Y end port"
+ ],
+ "setup_notes": [
+  "Also acceptable: both pin bores drilled from one side through both ears in Op2 for alignment. 3+2 on a trunnion or a 4th axis/tombstone is an accepted alternative"
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "profile",
+   "intended_process": "Op1: 2D adaptive rough in Z steps with a 3/4 in (or 1/2 in) 3FL aluminum end mill of at least 57 mm (2.25 in) reach, leave ~0.25 mm; finish walls by contour (climb); check holder clearance",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "step",
+   "intended_process": "Op1: floor finish with the F01 flat end mill; jaws below Z-54",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "slot",
+   "intended_process": "Op1 after F01: adaptive rough entering from the open Y end with a 3/4 in or 1/2 in end mill, leave ~0.25 mm; finish walls (climb) and floor with a flat end mill; deburr exits",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "through_hole",
+   "intended_process": "Op2 (+X) and Op3 (-X, after F05): spot, drill 9/16 or 37/64 through the ear, then circular interpolate to Ø16 with a 3/8 or 1/2 in end mill (or helical interpolate from solid); a Ø16 mm drill is acceptable within ±0.127; a 5/8 drill (15.875) sits at the low limit and is not a good choice. Deburr the exit in the channel. Also acceptable: drill both ears from one side in one setup (long drill across the 28 mm gap) for alignment",
+   "acceptable_alternatives": [
+    "a Ø16 mm drill is acceptable within ±0.127",
+    "Also acceptable: drill both ears from one side in one setup (long drill across the 28 mm gap) for alignment"
+   ],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "counterbore",
+   "intended_process": "Op3: circular/helical interpolation with the 3/8 or 1/2 in end mill before the pin bore, flat floor; not a separate counterbore tool",
+   "acceptable_alternatives": [],
+   "not_acceptable": [
+    "not a separate counterbore tool"
+   ]
+  },
+  {
+   "feature_id": "F06",
+   "type": "pocket",
+   "intended_process": "Op2/Op3: 2D pocket with a 3/8 in end mill (radius < 0.8 x R8), helical/ramp entry, leave ~0.2 mm, finish contour with light radial cuts on the 4 mm web side (climb) and floor",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F07",
+   "type": "blind_hole",
+   "intended_process": "Op4/Op5: helical interpolation with a 3/8 in end mill to depth, finish wall and flat floor; also acceptable: spot + drill 9/16 short of the floor then end-mill wall and floor, or a Ø16 flat-bottom drill. Not a pointed drill to depth",
+   "acceptable_alternatives": [
+    "also acceptable: spot + drill 9/16 short of the floor then end-mill wall and floor, or a Ø16 flat-bottom drill"
+   ],
+   "not_acceptable": [
+    "Not a pointed drill to depth"
+   ]
+  }
+ ],
+ "flags": [
+  "4 mm webs beside the side capsules: light radial finishing cuts.",
+  "The two pin bores are not toleranced for coaxiality; state how they are aligned."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

@@ -1,0 +1,71 @@
+{
+ "id": "h-01-thinwall-sensor-housing",
+ "tier": "hard",
+ "source": "synthetic",
+ "difficulty": "Deep thin-wall pocket: .050 walls 1.000 tall (20:1), R.125 corners, ±.002 wall",
+ "stock": "6061-T6 flat bar 1-1/2 x 3, saw-cut 4.25 long (1.50 x 3.00 x 4.25). Also accepted: plate 1.50 thick saw-cut 4.25 x 2.75.",
+ "setups_min": 2,
+ "expected_setups": [
+  "Op1: vise on parallels, top up, grip the lower .20 of the stock: face top, rough and finish the outside of the housing and the flange top, rough the pocket, finish the pocket walls and floor, drill the 4 flange holes, profile the flange outline to Z-.02 (into the stock left below the part, clear of the jaws).",
+  "Op2: flip, bottom up. Hold on the flange, never on the thin walls: soft jaws cut to the 4.00 x 2.50 flange outline gripping the flange edges lightly, or screw the part down through the 4 flange holes onto a sub-plate; face the bottom to 1.250 height."
+ ],
+ "setup_notes": [
+  "Op1 on parallels must leave the pocket floor supported; the pocket floor sits .250 above the bottom of the part, so the floor is backed during Op1.",
+  "Not accepted: Op2 clamped across the 2.000 housing sides or the 3.000 housing ends (crushes .050 walls); a single setup that leaves the bottom saw-cut."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "intended_process": "Face mill top in Op1 (FM-2.00/2.50), bottom to height in Op2 with a .010 finish pass.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "intended_process": "Op1: profile the flange with a Ø.500 end mill in step-downs to Z-.02 below the bottom face, finish pass.",
+   "acceptable_alternatives": [
+    "Op2 profile of the flange edges if Op2 holds the part by screws through the flange holes."
+   ],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "intended_process": "Op1: rough the outside leaving .020, finish the outside wall with a Ø.250-Ø.375 end mill BEFORE the pocket is opened, or in alternating finish steps with the inside wall so the wall is backed by material while it is cut. Climb, light radial step (.005-.010) for the spring pass.",
+   "acceptable_alternatives": [
+    "Finish inside first while the outside still has .020-.030 stock, then finish outside in Z steps of .25 with a fresh tool."
+   ],
+   "not_acceptable": [
+    "Finishing one side of the wall full depth after the other side is already at size, at full radial step (the wall deflects and goes out of tolerance)."
+   ]
+  },
+  {
+   "feature_id": "F04",
+   "intended_process": "Rough with a Ø.500 end mill (helical entry, adaptive/trochoidal), leave .020 on walls; rest-rough and finish the R.125 corners and walls with a Ø.1875 long flute end mill (EM-FL-0.1875-LONG, 1.00 flute reaches the 1.000 depth) or Ø.250 long (EM-FL-0.2500-LONG; tool radius .125 equals the corner radius, so it must not take the corner as a full-wrap cut); finish the walls in Z steps (waterline) of .200-.250, top down, radial finish .005, wear comp, so each step is cut while the wall below is still backed; floor finish with the same tool. Inspect wall with a ball micrometer at three heights.",
+   "acceptable_alternatives": [
+    "Finish walls with the Ø.250 long end mill and corners with the Ø.1875 long end mill as a separate pass.",
+    "Ø.375 or Ø.500 long end mill for roughing if the corners are left for the smaller tool."
+   ],
+   "not_acceptable": [
+    "Corners cut with a tool of radius equal or larger than R.125 in a full wrap (chatter, corner over R.125).",
+    "A Ø.125 end mill as the main finishing tool at 1.000 deep (8xD, deflects; wall taper).",
+    "Full-depth single finishing pass on a .050 wall with no backing strategy."
+   ]
+  },
+  {
+   "feature_id": "F05",
+   "intended_process": "Op1: spot, drill Ø.177 (#16) through the flange (drill into the stock below, which is removed in Op2).",
+   "acceptable_alternatives": [
+    "Drill in Op2 from the bottom."
+   ],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Wall .050 ±.002 at 1.000 tall is near the practical limit in 6061; state the wall finishing strategy and the in-process check (ball mic at three heights) on the setup sheet.",
+  "Ask the customer whether the R.010 max floor-to-wall corner can be R.015-.030 (a bull nose end mill would finish the floor better) if the plan needs it; not required."
+ ],
+ "grading_notes": [
+  "The central judgement: thin walls are finished with the material still backing them (order and Z steps), with a tool short enough to hold .002, and the part is never clamped on the walls.",
+  "Tools must exist in the crib: no necked long-reach cutters are in the crib, so reach comes from long-flute tools of the same shank size."
+ ]
+}

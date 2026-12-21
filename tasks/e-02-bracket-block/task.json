@@ -1,0 +1,59 @@
+{
+ "id": "e-02-bracket-block",
+ "name": "Bracket block",
+ "tier": "easy",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 10,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "4.00 x 2.00 x .750",
+ "bounding_box_in": [
+  4.0,
+  2.0,
+  0.75
+ ],
+ "bounding_box_mm": [
+  101.6,
+  50.8,
+  19.05
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "top face, .750 thick"
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "key_dims": "1.500 x 1.250 x .375 deep, corner R.188, flat floor",
+   "location": "centre X-.875 Y0"
+  },
+  {
+   "feature_id": "F03",
+   "type": "slot",
+   "key_dims": "through slot .344 wide x 1.250 overall, along X",
+   "location": "centre X+1.125 Y0",
+   "tolerance": "width .344 +.005/-.000"
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "10-32 UNF-2B x .38 deep, drill .50 deep",
+   "location": "X+1.125 Y±.700"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

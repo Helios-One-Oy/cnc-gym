@@ -1,0 +1,81 @@
+{
+ "id": "m-01-bearing-block",
+ "name": "Bearing block",
+ "tier": "medium",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 10,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "3.00 x 2.50 x 1.000",
+ "bounding_box_in": [
+  3.0,
+  2.5,
+  1.0
+ ],
+ "bounding_box_mm": [
+  76.2,
+  63.5,
+  25.4
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "top face to 1.000 thick",
+   "tolerance": "1.000 ±.002"
+  },
+  {
+   "feature_id": "F02",
+   "type": "through_hole",
+   "key_dims": "Ø1.000 thru (shaft clearance)",
+   "location": "X0 Y0"
+  },
+  {
+   "feature_id": "F03",
+   "type": "counterbore",
+   "key_dims": "bearing seat Ø1.2598 x .375 deep, flat shoulder (32 mm bearing OD)",
+   "location": "X0 Y0, from top",
+   "tolerance": "Ø1.2598 +.0010/-.0000 (H7-like); perpendicular to bottom .0005",
+   "finish": "Ra 32 µin in bore"
+  },
+  {
+   "feature_id": "F04",
+   "type": "chamfer",
+   "key_dims": ".020 x 45° on bearing-seat entry"
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "10-32 UNF-2B x .38 deep, drill .50 deep",
+   "location": "on Ø1.750 BC at 45°, 135°, 225°, 315°"
+  },
+  {
+   "feature_id": "F06",
+   "type": "through_hole",
+   "qty": 2,
+   "key_dims": "Ø.2500 thru dowel holes",
+   "location": "X±1.250 Y-.875",
+   "tolerance": "Ø.2500 +.0005/-.0000"
+  },
+  {
+   "feature_id": "F07",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "1/4-20 UNC-2B x .50 deep, drill .65 deep",
+   "location": "+Y face at X±1.000 Z.500"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

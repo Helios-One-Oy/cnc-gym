@@ -1,0 +1,51 @@
+{
+ "id": "m-07-tiny-contact-block",
+ "tier": "medium",
+ "source": "synthetic",
+ "stock": "C360 brass rectangular bar 3/8 x 1/4 (width and thickness as drawn bar), 12 in lengths",
+ "expected_setups": [
+  "Op1: bar in the vise (or a multi-part fixture), top up: machine the top features of many parts along the bar (e.g. 15-20 per load), then separate with a slitting saw or thin end mill leaving length stock",
+  "Op2: parts bottom up in a pocketed soft jaw/fixture plate holding many parts: face cut ends to .500 (or finish ends), 0-80 holes"
+ ],
+ "setup_notes": [
+  "Alternative accepted: Swiss-type lathe with live tooling, or machining from plate with tabs. One part per vise load is a defect at qty 200."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "slot",
+   "intended_process": "Ø.047 or Ø.031 carbide end mill (not a Ø.062 plunged to size): rough on centreline in .010-.015 step-downs, finish walls; VF-2 8,100 rpm limit means low SFM on tiny tools, so scale chip load down (or spindle speeder); brass: sharp uncoated carbide",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "intended_process": "Ø.031 end mill (radius .0155 < R.020), helical entry, rough + finish at light step-downs; Ø.062 rough first is acceptable",
+   "acceptable_alternatives": [
+    "Ø.062 rough first is acceptable"
+   ],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "through_hole",
+   "intended_process": "Spot with a small centre/spot drill, drill #53 (.0595) or 1.5 mm thru with a carbide micro drill, ream .0625; zero-rake/brass-geometry drill preferred",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "intended_process": "Op2: spot, drill #56 x .150 (carbide micro drill, pecks), thread-forming tap or cut tap 0-80 rigid at low rpm, or a small thread mill (Ø.035); tap breakage is the main risk: flag it",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Qty 200 of a .5 in part: one part per vise load is not acceptable; plan bar or multi-part work holding.",
+  "0-80 taps and Ø.031 tools at an 8,100 rpm spindle: low surface speed and tap breakage risk."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

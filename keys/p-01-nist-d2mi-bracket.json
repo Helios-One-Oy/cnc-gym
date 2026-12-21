@@ -1,0 +1,52 @@
+{
+  "id": "p-01-nist-d2mi-bracket",
+  "tier": "hard",
+  "source": "public-real",
+  "basis": "Based on the human-written Haas programs and setup sheets in the NIST D2MI data package (programs O1001 OP1, O1002 OP2, O1003 fixture, Mastercam X8 output, setup sheets dated 2015-08-03). The process below follows what that programmer did; alternatives are CNC Gym judgement.",
+  "stock": "Aluminium plate blank, oversize in X, Y and Z. The setup sheets give no stock size. OP1 sets Z0 0.643 in above the stock bottom, and the face mill takes the top down in two passes (Z.1196 then Z.05), so the blank is roughly 0.80 to 0.85 in thick. XY size: not stated.",
+  "expected_setups": [
+    "Fixture (made first, once per job): a separate aluminium fixture plate. Mill clearance pockets, spot, drill letter B and ream two Ø.2495 locating pin holes, drill 5.75 mm and roll-form tap (not in crib) 1/4-20 clamp holes. Program O1003.",
+    "OP1: vise, hard jaws on the oversize blank, top side up. Skim the top with a 3 in face mill, rough and finish the top bosses and pads with 1/2 in and 1/4 in end mills, 1/4 in x .032 R bull nose for floors, deburr with a chamfering end mill, spot and drill the small holes (#30), spot, drill letter B and ream the Ø.2505 locating holes, drill 9/32 holes. Program O1001.",
+    "OP2: flip onto the fixture plate, locate on two pins in the reamed holes from OP1, clamp through the tapped holes. Face to .768 overall, rough to .518, mill the fins and underside bosses and counterbores with 1/2, 1/4 and 3/16 in end mills, chamfer mill, corner-rounding end mill (.093 R, not in crib), spot, drill 3/16 and #25 holes. Program O1002.",
+    "Acceptable alternative for OP2: machined soft jaws that locate on the OP1 profile, or a vise with a pinned sub-plate, as long as the reamed holes or the finished profile locate the part. Not acceptable: re-indicating the raw blank for OP2 with no locating feature."
+  ],
+  "features": [
+    {
+      "feature_id": "F01",
+      "intended_process": "Face top (OP1) and bottom to .768 overall (OP2) with a 3 in face mill; leave 0.005 to 0.010 for the finish pass."
+    },
+    {
+      "feature_id": "F02",
+      "intended_process": "Rough with 1/2 in end mill, finish walls and floors with 1/4 in end mill; corner-rounding end mill (not in crib) for the edge radii."
+    },
+    {
+      "feature_id": "F03",
+      "intended_process": "OP2, part on the pinned fixture: rough with 1/2 in, finish fins with 1/4 and 3/16 in end mills in light radial steps. Thin fins need climb finishing passes and the part fully supported."
+    },
+    {
+      "feature_id": "F04",
+      "intended_process": "Spot, drill letter B (.238), ream .2505. These holes are the locating holes for OP2, so they must be made in OP1."
+    },
+    {
+      "feature_id": "F05",
+      "intended_process": "Spot drill, then twist drill to size (#30 = .1285, #25 = .1495, 3/16, 9/32). Peck where depth over 3xD."
+    },
+    {
+      "feature_id": "F06",
+      "intended_process": "Mill counterbores with a 1/4 or 3/16 in end mill by circular interpolation after drilling."
+    },
+    {
+      "feature_id": "F07",
+      "intended_process": "Chamfer mill and a .093 R corner-rounding end mill (not in crib); a chamfering end mill (.020 x 45) to deburr."
+    }
+  ],
+  "flags": [
+    "Spindle: the source programs call S12000; the VF-2 tops out at 8,100 rpm. A good program caps speeds to the machine.",
+    "No drawing: tolerances and datums must be read from the AP242 PMI, or asked for.",
+    "Material alloy is not stated in the package; ask the customer to confirm 2024 or 6061.",
+    "Fixture plate is a separate piece of work: count its stock, time and tools in the plan."
+  ],
+  "human_reference": "reference/p-01-nist-d2mi-bracket/",
+  "licence": "NIST public data. The package notice says the material may be used, copied, distributed and modified provided the notice is kept and changes are marked. Works of NIST employees are not subject to copyright in the United States (17 U.S.C. 105).",
+  "attribution": "Source: NIST Smart Manufacturing Systems (SMS) Test Bed, Technical Data Packages, https://github.com/usnistgov/smstestbed (tdp/). Courtesy of the National Institute of Standards and Technology. Changed by CNC Gym on 2026-12-21: see notes. Use of the NIST logo is not allowed; no endorsement by NIST is implied."
+}

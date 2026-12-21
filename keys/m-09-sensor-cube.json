@@ -1,0 +1,53 @@
+{
+ "id": "m-09-sensor-cube",
+ "tier": "medium",
+ "source": "catalogue",
+ "stock": "Pre-sized 6061-T6 blank 80 x 80 x 70 mm (3.150 x 3.150 x 2.756 in), all six faces finished and square; the drawing leaves the exterior and bottom as supplied (no facing, no profiling)",
+ "expected_setups": [
+  "Op1: vise, top (+Z) up, jaws on the solid ±X blank faces (smooth jaws), parallels under the bottom, XY zero probed at part centre, Z0 on the top face; stepped recess and 4 Ø14 blind holes",
+  "Op2-Op5: one setup per side pocket (+X, +Y, -X, -Y), part on its side, jaws on the top face Z0 and the bottom Z-70 (70 mm span), parallels under the solid rim of the down-facing side face (outside its pocket), stop against a side face at the jaw end; probe the part centre; roll 90° about the part Z axis between ops"
+ ],
+ "setup_notes": [
+  "3+2 on a trunnion or a 4th axis/tombstone is an accepted alternative"
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "counterbore",
+   "intended_process": "Op1: helical entry + adaptive rough with a 1/2 in 3FL aluminum end mill together with F02, leave ~0.25 mm; finish wall (climb contour) and floor; flat end mill (sharp floor corner)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "intended_process": "Op1: helical entry, adaptive rough and finish with the 1/2 in end mill (16 mm depth is well inside its flute); finish wall and floor",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "blind_hole",
+   "intended_process": "Op1: helical interpolation with a 3/8 in (or Ø10 mm) end mill, finish wall and flat floor; also acceptable: spot + drill ~Ø12.5-13 short of the floor then end-mill wall and floor, or a Ø14 flat-bottom drill. Not a pointed drill to depth",
+   "acceptable_alternatives": [
+    "also acceptable: spot + drill ~Ø12.5-13 short of the floor then end-mill wall and floor, or a Ø14 flat-bottom drill"
+   ],
+   "not_acceptable": [
+    "Not a pointed drill to depth"
+   ]
+  },
+  {
+   "feature_id": "F04",
+   "type": "pocket",
+   "intended_process": "Op2-Op5 (one per face): 2D adaptive/pocket with a 3/8 in end mill (radius < 0.8 x R8), ramp/helical entry away from the island, leave ~0.25 mm; finish walls, island OD and floor; island top is the blank face and must not be cut; 1/2 in end mill acceptable for roughing",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Ø14 holes are flat-bottomed: a pointed drill to depth leaves a cone.",
+  "Four side pockets: one setup per side on a 3-axis mill (or a 4th axis); the islands must not be cut."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

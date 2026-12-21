@@ -1,0 +1,63 @@
+{
+ "id": "m-07-tiny-contact-block",
+ "name": "Micro contact block",
+ "tier": "medium",
+ "source": "synthetic",
+ "material": "C360 free-machining brass",
+ "quantity": 200,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": ".500 x .375 x .250",
+ "bounding_box_in": [
+  0.5,
+  0.375,
+  0.25
+ ],
+ "bounding_box_mm": [
+  12.7,
+  9.525,
+  6.35
+ ],
+ "default_tolerance": "±.002 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Break edges .003-.005 max; burr-free (electrical contact).",
+  "Tapped holes are modeled at tap-drill diameter to drill depth."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "slot",
+   "key_dims": "slot .062 wide x .100 deep across the full width (Y)",
+   "location": "top, centred X+.170",
+   "tolerance": "width .062 +.002/-.000"
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "key_dims": ".180 x .140 x .050 deep, corner R.020",
+   "location": "top, centred X-.100 Y0"
+  },
+  {
+   "feature_id": "F03",
+   "type": "through_hole",
+   "key_dims": "Ø.0625 thru pin hole",
+   "location": "X+.060 Y0",
+   "tolerance": "Ø.0625 +.0005/-.0000"
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "0-80 UNF-2B x .100 deep, drill #56 (.0465) x .150",
+   "location": "bottom X-.100 Y±.100"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

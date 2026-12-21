@@ -1,0 +1,57 @@
+{
+ "id": "e-04-delrin-label-plate",
+ "tier": "easy",
+ "source": "synthetic",
+ "stock": "Delrin 150 blanks sheared/saw-cut to 5.00 x 3.00 from .500 sheet (sheet thickness and edges accepted as is)",
+ "expected_setups": [
+  "Op1: vise on parallels, light clamping (acetal distorts), top up; pocket, all holes, taps, engraving"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "pocket",
+   "intended_process": "Sharp polished/uncoated 2-3 flute carbide end mill (aluminum geometry): rough Ø.375 ramp/helical entry, leave .010, finish walls and floor with Ø.1875-.250 (radius < R.125); high rpm with a real chip load (thin chips melt and smear), air blast or flood; no dwell",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "through_hole",
+   "intended_process": "Spot drill, drill letter H (.266) thru with a sharp HSS/carbide drill, peck to clear strings; plastic-grade or standard jobber drill",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "through_hole",
+   "intended_process": "Spot, drill letter C/D (.242-.246), then ream .2500 or .2510 (acetal closes up; a slightly oversize reamer is common); helical interpolation with a Ø.1875 end mill is also acceptable",
+   "acceptable_alternatives": [
+    "helical interpolation with a Ø.1875 end mill is also acceptable"
+   ],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "intended_process": "Spot, drill #29 thru, cut tap 8-32 (spiral point) thru; thread mill also acceptable; no thread-forming taps in acetal",
+   "acceptable_alternatives": [
+    "thread mill also acceptable"
+   ],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "engraving",
+   "intended_process": "60° or 90° V engraving tool (or Ø.015-.020 ball/engraving end mill) tracing the text .010 deep at high rpm; single pass; done last",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Acetal: light clamping, sharp tools, no thread-forming taps.",
+  "Reamed Ø.2500 holes in acetal close up: say how size is held and checked."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

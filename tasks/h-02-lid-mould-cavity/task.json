@@ -1,0 +1,66 @@
+{
+ "id": "h-02-lid-mould-cavity",
+ "name": "Lid mould cavity insert",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "P20 mould steel, pre-hardened 28-32 HRC",
+ "quantity": 1,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "5.00 x 3.50 x 1.500",
+ "bounding_box_in": [
+  5.0,
+  3.5,
+  1.5
+ ],
+ "bounding_box_mm": [
+  127.0,
+  88.9,
+  38.1
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Moulding surfaces (cavity walls, floor and fillets): scallop height .0002 max, no step marks; ready for polishing (polish allowance is in the model; machine to the model size).",
+  "Cavity walls drafted 3° per side, cavity floor spherical R6.000, wall to floor fillet R.125.",
+  "Parting face (top) flat within .0005; cavity edge at the parting face sharp, do not break.",
+  "Cavity profile ±.001 to the model."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "parting face (top) and bottom, 1.500 thick",
+   "tolerance": "1.500 ±.002, top flat .0005"
+  },
+  {
+   "feature_id": "F02",
+   "type": "3d_surface",
+   "key_dims": "cavity 3.000 x 2.000 at the parting face, corners R.500, walls 3° draft, floor sphere R6.000 .650 deep at centre, fillet R.125 wall to floor",
+   "location": "centred X0 Y0, from top",
+   "tolerance": "profile ±.001; scallop .0002 max"
+  },
+  {
+   "feature_id": "F03",
+   "type": "through_hole",
+   "qty": 2,
+   "key_dims": "Ø.5000 thru, leader pin holes",
+   "location": "X±2.000 Y0",
+   "tolerance": "Ø.5000 +.0005/-.0000"
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "5/16-18 UNC-2B x .50 deep, from bottom",
+   "location": "X±1.250 Y±1.300"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

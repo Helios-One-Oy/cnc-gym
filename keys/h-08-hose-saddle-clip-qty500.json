@@ -1,0 +1,53 @@
+{
+ "id": "h-08-hose-saddle-clip-qty500",
+ "tier": "hard",
+ "source": "synthetic",
+ "difficulty": "Production quantity on a small part: the plan must amortise loading over many parts",
+ "stock": "6061-T6 plate 5/8 thick, saw-cut to fit a fixture (for example 6.0 x 12.0), or 6061-T6 flat bar 1/2 x 1-1/4 in random lengths for a bar-style plan (part thickness and length from the bar, mill finish faces skimmed).",
+ "setups_min": 2,
+ "expected_setups": [
+  "Preferred: many-up. Op1: a plate (or several bar lengths side by side) on a fixture plate or in two vises: face, then for each of N parts (for example 4 x 10 = 40) drill the holes, chamfer the top edges, profile the outline leaving a .020-.030 skin on the bottom or tabs; Op2: flip into a many-up soft-jaw nest or a pocketed fixture plate (N stations), face off the skin to .500, cut the saddle with a Ø.375 ball along Y, chamfer/deburr. Programs use one work offset per station (G54-G59, G154 P1-P99) or a subprogram (M97/M98) called at each station.",
+  "Accepted: bar-style. A 1/2 x 1-1/4 bar held long in the vise (or two vises in line): machine the saddle and holes of 6-10 parts along the bar, slit or saw them apart (SAW-2.75-0.0625), then a many-up nest for the cut faces and chamfers.",
+  "Accepted: dedicated soft jaws with 6-10 nests per load for both ops."
+ ],
+ "setup_notes": [
+  "Not accepted as the main plan: one part per vise load in two ops (1,000 loads; handling dominates the cost).",
+  "The gate simulates one station; the package states the station count and the per-part cycle time including load/unload."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "intended_process": "Op1 face the plate once; Op2 face off the skin per station with a Ø.500-Ø.750 end mill or the face mill across the whole nest.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "intended_process": "Op2: EM-BL-0.3750-REG (R.1875) one pass along Y per part at full depth .1875 (or two Z passes), centred at X0; or a Ø.250 ball with stepover for scallop .0005.",
+   "acceptable_alternatives": [
+    "Bull nose or flat end mill roughing first, ball finish."
+   ],
+   "not_acceptable": [
+    "Flat end mill staircase only."
+   ]
+  },
+  {
+   "feature_id": "F03",
+   "intended_process": "Op1: spot and drill #18 (.1695) thru per station (or drill in Op2 if the bottom is up).",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "intended_process": "Op1: CM-0.250-90 or CM-0.375-90 contour along the top edges at .020 + tip offset.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "State the fixture concept, the parts per load, the load/unload time and the cycle time per part; propose a quarterly repeat setup (dedicated fixture kept)."
+ ],
+ "grading_notes": [
+  "The central judgement: production thinking (multi-up nests or bar-style), not one part per load. Cycle time per part matters more than per load."
+ ]
+}

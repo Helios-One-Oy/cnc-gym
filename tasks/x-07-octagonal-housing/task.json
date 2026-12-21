@@ -1,0 +1,67 @@
+{
+ "id": "x-07-octagonal-housing",
+ "name": "Octagonal housing",
+ "tier": "hard",
+ "source": "catalogue",
+ "material": "6061-T6 aluminum",
+ "quantity": 5,
+ "units": {
+  "design": "mm (metric drawing)",
+  "step_file": "mm, origin at top-face centre, +Z up, part occupies Z -70..0"
+ },
+ "size": "80 x 80 x 70 mm (3.150 x 3.150 x 2.756 in)",
+ "bounding_box_in": [
+  3.1496,
+  3.1496,
+  2.7559
+ ],
+ "bounding_box_mm": [
+  80.0,
+  80.0,
+  70.0
+ ],
+ "default_tolerance": "±0.127 mm (±.005 in) unless noted",
+ "notes": [
+  "No chamfers or edge breaks unless specified; remove burrs only.",
+  "Metric part: all dimensions in mm; inch values in brackets are conversions. STEP in mm, origin X0 Y0 Z0 at the centre of the top face, +Z up; the part occupies X/Y -40..40, Z -70..0.",
+  "The square base 80 x 80 x 16 (Z -70..-54: four sides and bottom) and the top face Z0 carry no machining requirement; as-supplied finish is acceptable.",
+  "Angular tolerance ±0.2°.",
+  "Octagon facet planes: X cos θ + Y sin θ = 37 for θ = 0, 45, ..., 315°; facet length 30.652 REF."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "profile",
+   "key_dims": "regular octagon 74 A/F [2.913], Z -54..0 (54 [2.126] tall), sharp vertical corners; the X/Y facets sit 3 mm inside the base edges",
+   "location": "upper body, centred X0 Y0"
+  },
+  {
+   "feature_id": "F02",
+   "type": "step",
+   "key_dims": "flange top face at Z-54 (base shelf around the octagon, 3 mm on X/Y facets, wider at the corners)",
+   "location": "Z-54, outside the octagon"
+  },
+  {
+   "feature_id": "F03",
+   "type": "counterbore",
+   "key_dims": "Ø46 x 5 deep [Ø1.811 x 0.197], flat floor Z-5",
+   "location": "top, concentric X0 Y0"
+  },
+  {
+   "feature_id": "F04",
+   "type": "pocket",
+   "key_dims": "Ø32 [Ø1.260] to total depth 18 [0.709], flat floor Z-18",
+   "location": "top, concentric X0 Y0, below F03"
+  },
+  {
+   "feature_id": "F05",
+   "type": "pocket",
+   "qty": 8,
+   "key_dims": "vertical obround 16 wide x 30 high [0.630 x 1.181], full R8 ends, 5 deep [0.197] normal to the facet, flat floor (N=32)",
+   "location": "centred on each facet (U0), centre Z-28 (Z -43..-13)"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

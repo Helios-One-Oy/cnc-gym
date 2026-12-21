@@ -1,0 +1,56 @@
+{
+ "id": "x-05-angled-bracket",
+ "tier": "hard",
+ "source": "synthetic",
+ "stock": "Pre-squared 6061-T6 blank 3.00 x 2.00 x 1.530 (bottom finished)",
+ "expected_setups": [
+  "Op1: vise, top up: face top, counterbores; optionally rough the 30° wedge in Z steps with an end mill",
+  "Op2: part tilted 30° so the inclined face is horizontal (30° angle block/parallel under the part in the vise, or a dedicated fixture) located on the finished bottom and back: face the incline flat with an end mill/face mill, spot/drill/tap the 1/4-20 holes and drill/interpolate the Ø.500 hole normal to it",
+  "Op3: vise, -X face up: 10-32 holes"
+ ],
+ "setup_notes": [
+  "3+2 on a trunnion (one clamping for top, incline and back) is equally accepted. Not accepted: 3D ball-nose finishing the incline and drilling the angled holes with 3-axis interpolated moves."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "In the tilted setup (or 3+2): face flat with a Ø.750-1.0 end mill or small face mill; wedge roughed in Op1 by Z-level end milling or directly in the tilted setup",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "through_hole",
+   "intended_process": "Tilted setup/3+2: spot, drill Ø.484 or helical interpolate, finish interpolate or ream Ø.500; watch exit on the bottom (part on parallels clear of the exit)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "tapped_hole",
+   "intended_process": "Tilted setup/3+2: spot, drill #7 x .65, tap 1/4-20 x .50",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "counterbore",
+   "intended_process": "Op1: spot, drill 9/32 thru, interpolate the counterbore with a 3/8 end mill",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "intended_process": "Op3 (or 3+2): spot, drill #21 x .50, tap 10-32 x .38",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "The 30° face and the holes normal to it need a tilted setup (the 30° angle block); 3-axis interpolated angled holes are not acceptable."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

@@ -1,0 +1,59 @@
+{
+ "id": "p-02-nist-mtc-plate",
+ "name": "Mounting plate with through features and engraving (NIST/MTC box assembly)",
+ "tier": "medium",
+ "source": "public-real",
+ "material": "Aluminium (alloy not stated in the source)",
+ "quantity": 20,
+ "units": {
+  "design": "mm",
+  "step_file": "mm"
+ },
+ "bounding_box_mm": [
+  120,
+  71.16,
+  5
+ ],
+ "default_tolerance": "±0.1 mm unless the model shows otherwise (CNC Gym assumption; the source plate has no published drawing).",
+ "notes": [
+  "No drawing is published for the plate.",
+  "Model origin is as published: X0 Y0 at one corner, Z0 bottom face, Z5 top face.",
+  "The published STEP holds 5 solids: the plate and 4 small loose pieces inside cut-through letters. CNC Gym kept only the plate (the largest solid). The loose pieces would fall out of a real part.",
+  "Quantity 20 matches the 20 plates cut in the source project."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "outside profile",
+   "key_dims": "120 x 71.16 mm, 5 mm thick, with corner radii and chamfers"
+  },
+  {
+   "feature_id": "F02",
+   "type": "through pocket",
+   "key_dims": "central shaped cut-out (see model)"
+  },
+  {
+   "feature_id": "F03",
+   "type": "holes",
+   "key_dims": "Ø3 mm x6, Ø4 mm, Ø4.5 mm, Ø5 mm, Ø10 mm; some with countersinks (conical faces)"
+  },
+  {
+   "feature_id": "F04",
+   "type": "cut-through lettering",
+   "key_dims": "small text cut through the plate (see model)"
+  }
+ ],
+ "licence": "NIST public data (package notice: use, copy, distribute and modify allowed if the notice is kept and changes are marked). The full NIST notice is in NOTICE at the repository root: see NOTICE.",
+ "attribution": "Source: NIST Smart Manufacturing Systems (SMS) Test Bed, Technical Data Packages, https://github.com/usnistgov/smstestbed (tdp/). Courtesy of the National Institute of Standards and Technology. Changed by CNC Gym on 2026-12-21: see notes. Use of the NIST logo is not allowed; no endorsement by NIST is implied.",
+ "changes": "part.step was re-exported by CNC Gym (OpenCascade, AP214, mm) from nist_mtc_crada_plate.STEP, keeping only the largest of the 5 solids. Geometry of that solid is unchanged. On 2026-12-21 CNC Gym also blanked the file name, time stamp, product name and exporter strings in the STEP header; the geometry is unchanged.",
+ "bounding_box_min_mm": [
+  0,
+  0,
+  0
+ ],
+ "bounding_box_max_mm": [
+  120,
+  71.16,
+  5
+ ]
+}

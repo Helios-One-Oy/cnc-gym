@@ -1,0 +1,57 @@
+{
+ "id": "e-03-cover-plate",
+ "name": "Cover plate",
+ "tier": "easy",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 50,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "6.00 x 5.00 x .375",
+ "bounding_box_in": [
+  6.0,
+  5.0,
+  0.375
+ ],
+ "bounding_box_mm": [
+  152.4,
+  127.0,
+  9.525
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "top face, .375 thick"
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "key_dims": "5.000 x 4.000 x .250 deep, corner R.250, .125 floor",
+   "location": "centred"
+  },
+  {
+   "feature_id": "F03",
+   "type": "countersink",
+   "qty": 8,
+   "key_dims": "Ø.177 thru (#16, 8-32 clearance), 82° csk to Ø.350 (8-32 flat head)",
+   "location": "4 corners X±2.750 Y±2.250, mid-sides X0 Y±2.250 and X±2.750 Y0"
+  },
+  {
+   "feature_id": "F04",
+   "type": "chamfer",
+   "key_dims": ".030 x 45° on all outer top edges"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

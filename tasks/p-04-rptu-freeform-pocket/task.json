@@ -1,0 +1,59 @@
+{
+  "id": "p-04-rptu-freeform-pocket",
+  "name": "Block with a square pocket and a freeform inner island",
+  "tier": "medium",
+  "source": "public-real",
+  "material": "Aluminium (not stated in the source record; the related paper used AlCu4MgSi for part 8)",
+  "quantity": 1,
+  "units": {
+    "design": "mm",
+    "step_file": "mm"
+  },
+  "bounding_box_mm": [
+    80,
+    80,
+    52
+  ],
+  "default_tolerance": "±0.1 mm (CNC Gym assumption; the source gives no tolerances)",
+  "notes": [
+    "No drawing is published. Dimensions come from the model.",
+    "Model origin is as published: X and Y centred on the part.",
+    "The outer sides of the block are the blank sides and need no machining. The record says the blank is 80 x 80 x 50 mm, but the model is 52 mm tall; CNC Gym assumes a blank of at least 80 x 80 x 53 mm."
+  ],
+  "features": [
+    {
+      "feature_id": "F01",
+      "type": "face",
+      "key_dims": "top face"
+    },
+    {
+      "feature_id": "F02",
+      "type": "square pocket",
+      "key_dims": "open square recess, floor 4 mm below the top (Z48 in model coordinates)"
+    },
+    {
+      "feature_id": "F03",
+      "type": "freeform pocket",
+      "key_dims": "freeform-walled pocket, floor 10 mm below the top (Z42)"
+    },
+    {
+      "feature_id": "F04",
+      "type": "blind holes",
+      "qty": 4,
+      "key_dims": "Ø6 mm"
+    }
+  ],
+  "licence": "CC BY 4.0",
+  "attribution": "Part 7 of \"Benchmark Dataset of 10 Multi-Feature Models for Single-Setup 3-Axis Milling\" by Marius Schmitz, Jan Mertes, Felix Schillinger, Marcel Wagner (RPTU Kaiserslautern-Landau), Zenodo 2025, https://doi.org/10.5281/zenodo.17035762, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+  "changes": "part.step is the published 7.step, byte for byte. Task text and preview are CNC Gym work.",
+  "bounding_box_min_mm": [
+    -40,
+    -40,
+    0
+  ],
+  "bounding_box_max_mm": [
+    40,
+    40,
+    52
+  ]
+}

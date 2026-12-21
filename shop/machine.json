@@ -1,0 +1,45 @@
+{
+ "schema": "cncgym.machine/1",
+ "name": "Haas VF-2",
+ "type": "3-axis vertical machining center",
+ "control": "Haas NGC (Fanuc-style G-code)",
+ "units": "inch",
+ "travel_in": {
+  "x": 30,
+  "y": 16,
+  "z": 20
+ },
+ "spindle_nose_to_table_in": {
+  "min": 4,
+  "max": 24
+ },
+ "table_in": {
+  "length": 36,
+  "width": 14,
+  "t_slots": 3,
+  "t_slot_width": 0.625,
+  "t_slot_spacing": 4.92
+ },
+ "max_table_load_lb": 3000,
+ "max_rpm": 8100,
+ "spindle_power_hp": 30,
+ "spindle_taper": "CT40",
+ "tool_changer": {
+  "type": "carousel",
+  "pockets": 20
+ },
+ "tool_numbers": [
+  1,
+  20
+ ],
+ "max_tool_diameter_in": 3.5,
+ "max_tool_length_in": 11,
+ "max_tool_weight_lb": 12,
+ "max_cutting_feed_ipm": 650,
+ "max_rapid_ipm": 1000,
+ "coolant": "flood (M08); no through-spindle coolant",
+ "rigid_tapping": true,
+ "probe": "spindle probe for work offsets (WIPS style); no tool setter required: tool lengths are measured offline or with the probe",
+ "workholding": "see SHOP.md",
+ "note": "Figures from Haas's published VF-2 specification (standard 20-pocket carousel, 8,100 rpm spindle), checked 21.12.2026 on Haas's VF-2 page: travels 30 x 16 x 20 in, spindle nose to table 4 to 24 in, 8,100 rpm, 30 hp, max cutting feed 650 in/min, rapids 1,000 in/min, max tool diameter (full) 3.5 in, max tool weight 12 lb. The page gives no tool length for the carousel; 11 in from the gauge line, the figure Haas gives for other VF-2 tool changers, is kept as the limit. A face mill's diameter is checked over its inserts (lead_diameter). The gate uses max_rpm, max_cutting_feed_ipm, max_rapid_ipm, tool_numbers, max_tool_length_in, max_tool_diameter_in and travel_in."
+}

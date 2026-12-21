@@ -1,0 +1,71 @@
+{
+ "id": "h-01-thinwall-sensor-housing",
+ "name": "Thin-wall sensor housing",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 10,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "4.00 x 2.50 x 1.250",
+ "bounding_box_in": [
+  4.0,
+  2.5,
+  1.25
+ ],
+ "bounding_box_mm": [
+  101.6,
+  63.5,
+  31.75
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Walls .050 ±.002 all around, measured at top, middle and bottom of the wall.",
+  "Pocket floor flat within .002. Pocket walls perpendicular to the floor within .002.",
+  "Pocket corners R.125 max. Floor to wall corner sharp (R.010 max).",
+  "No tool marks or chatter on the pocket walls deeper than Ra 63."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "overall height 1.250, flange .250 thick",
+   "tolerance": "1.250 ±.005"
+  },
+  {
+   "feature_id": "F02",
+   "type": "profile",
+   "key_dims": "flange 4.000 x 2.500, corners R.250",
+   "location": "Z0 to Z.250"
+  },
+  {
+   "feature_id": "F03",
+   "type": "profile",
+   "key_dims": "housing outside 3.000 x 2.000, corners R.175",
+   "location": "Z.250 to Z1.250",
+   "tolerance": "3.000 ±.002, 2.000 ±.002"
+  },
+  {
+   "feature_id": "F04",
+   "type": "pocket",
+   "key_dims": "2.900 x 1.900 x 1.000 deep, corner R.125, floor at Z.250",
+   "location": "centred X0 Y0, from top",
+   "tolerance": "2.900 ±.002, 1.900 ±.002; walls .050 ±.002"
+  },
+  {
+   "feature_id": "F05",
+   "type": "through_hole",
+   "qty": 4,
+   "key_dims": "Ø.177 thru flange",
+   "location": "X±1.750 Y±.875"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

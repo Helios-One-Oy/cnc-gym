@@ -1,0 +1,62 @@
+{
+ "id": "x-03-ribbed-heatsink",
+ "name": "Ribbed heat sink",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 10,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "4.00 x 3.00 x 1.250",
+ "bounding_box_in": [
+  4.0,
+  3.0,
+  1.25
+ ],
+ "bounding_box_mm": [
+  101.6,
+  76.2,
+  31.75
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Rib thickness .060 ±.004; ribs straight within .005 over their length."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "bottom and top to 1.250",
+   "tolerance": "1.250 ±.003"
+  },
+  {
+   "feature_id": "F02",
+   "type": "slot",
+   "qty": 9,
+   "key_dims": "9 closed slots .250 wide x 3.500 long x 1.000 deep, corner R.110, flat floor at Z.250",
+   "location": "along X, pitch .310 in Y, centred"
+  },
+  {
+   "feature_id": "F03",
+   "type": "rib",
+   "qty": 8,
+   "key_dims": "ribs .060 thick x 1.000 tall (16:1)",
+   "tolerance": ".060 ±.004"
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "8-32 UNC-2B x .375 deep, drill #29 x .50",
+   "location": "bottom X±1.875 Y±1.000 (in the solid end walls)"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

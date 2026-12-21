@@ -1,0 +1,56 @@
+{
+  "units": "inch",
+  "source": "Tool list in the program header of NIST_MTC_CRADA_PLATE-1.NC. crib_id is null; map before grading.",
+  "tools": [
+    {
+      "number": 15,
+      "h": 15,
+      "diameter_in": 3,
+      "type": "face_mill",
+      "description": "3\" FACE MILL",
+      "crib_id": null
+    },
+    {
+      "number": 3,
+      "diameter_in": 0.5,
+      "type": "flat_end_mill",
+      "description": "1/2 FLAT ENDMILL",
+      "crib_id": null
+    },
+    {
+      "number": 4,
+      "diameter_in": 0.25,
+      "type": "flat_end_mill",
+      "description": "1/4 FLAT ENDMILL",
+      "crib_id": null
+    },
+    {
+      "number": 5,
+      "diameter_in": 0.125,
+      "type": "flat_end_mill",
+      "description": "1/8 FLAT ENDMILL",
+      "crib_id": null
+    },
+    {
+      "number": 1,
+      "diameter_in": 0.093,
+      "type": "flat_end_mill",
+      "description": ".093 FLAT ENDMILL",
+      "crib_id": null
+    },
+    {
+      "number": 7,
+      "diameter_in": 0.5,
+      "type": "spot_drill",
+      "description": "1/2 SPOTDRILL",
+      "crib_id": null
+    },
+    {
+      "number": 23,
+      "diameter_in": 0.125,
+      "type": "spot_drill",
+      "description": "1/8 SPOTDRILL (engraving)",
+      "crib_id": null
+    }
+  ]
+}

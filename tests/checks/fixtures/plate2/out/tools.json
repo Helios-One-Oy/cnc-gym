@@ -1,0 +1,22 @@
+{
+ "units": "inch",
+ "tools": [
+  {
+   "number": 1,
+   "crib_id": "FM-2.00-90",
+   "use": "face top"
+  },
+  {
+   "number": 2,
+   "crib_id": "SPOT-0.375-90",
+   "stickout": 1.25,
+   "use": "spot holes"
+  },
+  {
+   "number": 3,
+   "crib_id": "DR-STB-0.2500",
+   "stickout": 1.5,
+   "use": "drill 1/4 through"
+  }
+ ]
+}

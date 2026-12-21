@@ -1,0 +1,254 @@
+{
+  "units": "inch",
+  "source": "Tool lists of the three NIST setup sheets (number, diameter, length and CRC offsets, description). crib_id is null: the CNC Gym crib did not exist when this was written; map before grading.",
+  "tools": [
+    {
+      "number": 1,
+      "h": 1,
+      "d": null,
+      "diameter_in": 3,
+      "type": "face_mill",
+      "description": "3\" Face Mill",
+      "used_in": [
+        "OP1",
+        "OP2"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 2,
+      "h": 2,
+      "d": 2,
+      "diameter_in": 0.5,
+      "type": "flat_end_mill",
+      "description": "1/2\" Dia. 2 Flute Stubby E.M.",
+      "used_in": [
+        "OP1",
+        "OP2"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 3,
+      "h": 3,
+      "d": 3,
+      "diameter_in": 0.25,
+      "type": "flat_end_mill",
+      "description": "1/4\" Dia. 2 Flute Stubby E.M.",
+      "used_in": [
+        "FIXT",
+        "OP1",
+        "OP2"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 4,
+      "h": 4,
+      "d": 4,
+      "diameter_in": 0.25,
+      "type": "bull_nose_end_mill",
+      "description": "1/4\" Dia. x .032\" Radius 2 Flute Stubby Bullnose E.M.",
+      "used_in": [
+        "OP1"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 5,
+      "h": 5,
+      "d": 5,
+      "diameter_in": 0.21,
+      "type": "chamfer_end_mill",
+      "description": "1/4\" 2 Flute E.M. With .020\" x 45 deg Chamfers (CRC dia .210)",
+      "used_in": [
+        "OP1",
+        "OP2"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 6,
+      "h": 6,
+      "d": null,
+      "diameter_in": 0.25,
+      "type": "spot_drill",
+      "description": "1/4\" x 90 deg Spot Drill",
+      "used_in": [
+        "OP1",
+        "OP2"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 7,
+      "h": 7,
+      "d": null,
+      "diameter_in": 0.1285,
+      "type": "drill",
+      "description": "#30 Drill",
+      "used_in": [
+        "OP1"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 8,
+      "h": 8,
+      "d": null,
+      "diameter_in": 0.3125,
+      "type": "spot_drill",
+      "description": "5/16\" x 90 deg Spot Drill",
+      "used_in": [
+        "FIXT",
+        "OP1"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 9,
+      "h": 9,
+      "d": null,
+      "diameter_in": 0.238,
+      "type": "drill",
+      "description": "Letter B Drill",
+      "used_in": [
+        "FIXT",
+        "OP1"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 10,
+      "h": 10,
+      "d": null,
+      "diameter_in": 0.2505,
+      "type": "reamer",
+      "description": ".2505\" Reamer",
+      "used_in": [
+        "OP1"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 11,
+      "h": 11,
+      "d": null,
+      "diameter_in": 0.2813,
+      "type": "drill",
+      "description": "9/32\" Drill",
+      "used_in": [
+        "OP1"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 12,
+      "h": 12,
+      "d": 12,
+      "diameter_in": 0.1875,
+      "type": "flat_end_mill",
+      "description": "3/16\" Dia. 2 Flute Stubby E.M.",
+      "used_in": [
+        "OP2"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 13,
+      "h": 13,
+      "d": null,
+      "diameter_in": 0.25,
+      "type": "chamfer_mill",
+      "description": "1/4\" x 45 deg Chamfer Mill",
+      "used_in": [
+        "OP2"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 14,
+      "h": 14,
+      "d": 14,
+      "diameter_in": 0.047,
+      "type": "corner_rounding_end_mill",
+      "description": "1/4\" x .093\" Corner Rounding E.M. (CRC dia .047)",
+      "used_in": [
+        "OP2"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 15,
+      "h": 15,
+      "d": null,
+      "diameter_in": 0.1875,
+      "type": "drill",
+      "description": "3/16\" Drill",
+      "used_in": [
+        "OP2"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 16,
+      "h": 16,
+      "d": null,
+      "diameter_in": 0.1495,
+      "type": "drill",
+      "description": "#25 Drill",
+      "used_in": [
+        "OP2"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 17,
+      "h": 17,
+      "d": 17,
+      "diameter_in": 0.125,
+      "type": "flat_end_mill",
+      "description": "1/8\" Dia. 2 Flute Stubby E.M.",
+      "used_in": [
+        "FIXT"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 18,
+      "h": 18,
+      "d": null,
+      "diameter_in": 0.2495,
+      "type": "reamer",
+      "description": ".2495\" Reamer",
+      "used_in": [
+        "FIXT"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 19,
+      "h": 19,
+      "d": null,
+      "diameter_in": 0.2264,
+      "type": "drill",
+      "description": "5.75mm Drill",
+      "used_in": [
+        "FIXT"
+      ],
+      "crib_id": null
+    },
+    {
+      "number": 20,
+      "h": 20,
+      "d": null,
+      "diameter_in": 0.25,
+      "type": "tap",
+      "description": "1/4\"-20 Roll Form Tap",
+      "used_in": [
+        "FIXT"
+      ],
+      "crib_id": null
+    }
+  ]
+}

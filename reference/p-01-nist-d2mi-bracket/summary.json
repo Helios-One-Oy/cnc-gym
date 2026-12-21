@@ -1,0 +1,7 @@
+{
+  "task": "p-01-nist-d2mi-bracket",
+  "setups": 3,
+  "tools": 20,
+  "cycle_time_min": null,
+  "questions": []
+}

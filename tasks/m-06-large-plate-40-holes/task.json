@@ -1,0 +1,63 @@
+{
+ "id": "m-06-large-plate-40-holes",
+ "name": "Fixture sub-plate",
+ "tier": "medium",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum (MIC-6 cast tooling plate acceptable)",
+ "quantity": 4,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "12.00 x 10.00 x .750",
+ "bounding_box_in": [
+  12.0,
+  10.0,
+  0.75
+ ],
+ "bounding_box_mm": [
+  304.8,
+  254.0,
+  19.05
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Top and bottom flat within .002; thickness .750 ±.003.",
+  "Hole pattern positions ±.002 to each other (sub-plate)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "profile",
+   "key_dims": "12.000 x 10.000 periphery, full .750 depth"
+  },
+  {
+   "feature_id": "F02",
+   "type": "tapped_hole",
+   "qty": 28,
+   "key_dims": "1/4-20 UNC-2B thru",
+   "location": "7 x 4 grid, X -4.5..4.5 step 1.5, Y ±.75 and ±2.25"
+  },
+  {
+   "feature_id": "F03",
+   "type": "through_hole",
+   "qty": 4,
+   "key_dims": "Ø.3125 thru dowel holes",
+   "location": "X±5.250 Y±4.250",
+   "tolerance": "Ø.3125 +.0005/-.0000, position ±.001"
+  },
+  {
+   "feature_id": "F04",
+   "type": "counterbore",
+   "qty": 8,
+   "key_dims": "Ø.406 thru, cbore Ø.625 x .375 (3/8 SHCS)",
+   "location": "X±5.250 Y -2.5/0/+2.5 and X0 Y±4.250"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

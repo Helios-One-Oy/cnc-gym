@@ -1,0 +1,53 @@
+{
+ "id": "m-03-clamp-jaw",
+ "tier": "medium",
+ "source": "synthetic",
+ "stock": "Pre-squared 6061-T6 blank 6.00 x 1.75 x .800 (XY at finish size)",
+ "expected_setups": [
+  "Op1: vise, back face (-Z) up; face back flat",
+  "Op2: flip, front face (+Z) up on parallels; face to thickness, step, counterbores, dowel holes"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Op1: face mill, finish pass",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "face",
+   "intended_process": "Op2: face mill, rough then light finish pass after flip",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "step",
+   "intended_process": "Ø.500-.750 end mill square-shoulder: rough and finish floor and wall (through both ends of the jaw)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "counterbore",
+   "intended_process": "Spot drill, drill 17/32 (.531) thru, counterbore Ø.812 x .500 by helical interpolation with a Ø.500 end mill (or 1/2 SHCS counterbore tool)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "through_hole",
+   "intended_process": "Spot drill, drill letter D (.246) or 6.2 mm thru, ream Ø.2500 thru",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Faces parallel within .001 and the step floor within .001: face both sides, finish passes after the flip."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

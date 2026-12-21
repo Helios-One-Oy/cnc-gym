@@ -1,0 +1,46 @@
+{
+ "id": "e-03-cover-plate",
+ "tier": "easy",
+ "source": "synthetic",
+ "stock": "Pre-squared 6061-T6 blank 6.00 x 5.00 x .405 (XY at finish size, bottom finished)",
+ "expected_setups": [
+  "Op1: vise on full-support parallels, top up; face, pocket, countersinks, edge chamfer"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Face mill, one finish pass",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "intended_process": "Rough with Ø.500 end mill (ramp/helical entry, adaptive), leave .010 walls/.005 floor; finish floor then walls with Ø.375 or Ø.500 end mill (tool radius ≤ R.250); light floor pass, part fully supported under the thin floor",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "countersink",
+   "intended_process": "Spot drill, drill #16 (.177) thru, countersink 82° to Ø.350 with an 82° countersink or chamfer mill (not a 90° spot drill)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "chamfer",
+   "intended_process": "90° chamfer mill (or spot drill) 2D contour around the outer profile at chamfer depth",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "The .125 floor under a 5 x 4 pocket is thin: it needs full support and light floor passes.",
+  "82° countersinks need an 82° tool, not a 90° spot drill."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

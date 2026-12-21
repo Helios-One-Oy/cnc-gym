@@ -1,0 +1,110 @@
+{
+ "id": "h-03-camera-knuckle",
+ "name": "Camera mount knuckle",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 12,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "3.00 x 2.00 x 2.000",
+ "bounding_box_in": [
+  3.0,
+  2.0,
+  2.0
+ ],
+ "bounding_box_mm": [
+  76.2,
+  50.8,
+  50.8
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Datum A = bottom face. Datum B = -X end face. Datum C = -Y side face. Datum D = inclined face.",
+  "Inclined face 30°00' ±0°10' to A, its upper edge .250 from the part centre (X+.250) at the top face.",
+  "Holes on D: normal to D within .001; the two Ø.1875 holes position Ø.002 to D and to each other, .722 down the slope from the upper edge of D."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "six faces, 3.000 x 2.000 x 2.000",
+   "tolerance": "±.002"
+  },
+  {
+   "feature_id": "F02",
+   "type": "face",
+   "key_dims": "inclined face D at 30° to A, from X+.250 at the top to Z1.278 at the +X end",
+   "tolerance": "30°00' ±0°10'"
+  },
+  {
+   "feature_id": "F03",
+   "type": "blind_hole",
+   "qty": 2,
+   "key_dims": "Ø.1875 +.0005/-.0000 x .375 deep, normal to D",
+   "location": "on D, .722 from upper edge, Y±.700",
+   "tolerance": "position Ø.002 |D|"
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "key_dims": "1/4-20 UNC-2B x .50 deep, normal to D",
+   "location": "on D, .722 from upper edge, Y0"
+  },
+  {
+   "feature_id": "F05",
+   "type": "pocket",
+   "key_dims": "1.000 x 1.250 x .300 deep, R.125",
+   "location": "top, centre X-.625 Y0"
+  },
+  {
+   "feature_id": "F06",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "10-32 UNF-2B x .40 deep",
+   "location": "bottom, X±1.000 Y±.600"
+  },
+  {
+   "feature_id": "F07",
+   "type": "blind_hole",
+   "qty": 2,
+   "key_dims": "Ø.1875 +.0005/-.0000 x .375 deep",
+   "location": "bottom, X0 Y±.600",
+   "tolerance": "position Ø.002 |A|B|C|"
+  },
+  {
+   "feature_id": "F08",
+   "type": "tapped_hole",
+   "key_dims": "1/4-20 UNC-2B x .50 deep",
+   "location": "-X end, Y0 Z1.000"
+  },
+  {
+   "feature_id": "F09",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "8-32 UNC-2B x .30 deep",
+   "location": "-X end, Y±.600 Z1.000"
+  },
+  {
+   "feature_id": "F10",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "10-32 UNF-2B x .40 deep",
+   "location": "+Y side, (X-.750 Z1.000) and (X+.750 Z.600)"
+  },
+  {
+   "feature_id": "F11",
+   "type": "slot",
+   "key_dims": ".375 wide x 1.000 long x .150 deep, full radius ends, along X",
+   "location": "-Y side, centre X-.250 Z1.000"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

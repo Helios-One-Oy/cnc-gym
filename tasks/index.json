@@ -1,0 +1,189 @@
+{
+ "tasks": [
+  {
+   "id": "e-01-mounting-plate",
+   "tier": "easy",
+   "source": "synthetic"
+  },
+  {
+   "id": "e-02-bracket-block",
+   "tier": "easy",
+   "source": "synthetic"
+  },
+  {
+   "id": "e-03-cover-plate",
+   "tier": "easy",
+   "source": "synthetic"
+  },
+  {
+   "id": "e-04-delrin-label-plate",
+   "tier": "easy",
+   "source": "synthetic"
+  },
+  {
+   "id": "h-01-thinwall-sensor-housing",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "h-02-lid-mould-cavity",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "h-03-camera-knuckle",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "h-04-slide-carriage-block",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "h-05-clevis-yoke",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "h-06-valve-cover-plate",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "h-07-micro-nozzle-block-17-4",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "h-08-hose-saddle-clip-qty500",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "h-09-stepped-pivot-pin",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "h-10-obround-pump-adapter",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "m-01-bearing-block",
+   "tier": "medium",
+   "source": "synthetic"
+  },
+  {
+   "id": "m-02-manifold-block",
+   "tier": "medium",
+   "source": "synthetic"
+  },
+  {
+   "id": "m-03-clamp-jaw",
+   "tier": "medium",
+   "source": "synthetic"
+  },
+  {
+   "id": "m-04-dovetail-tslot-base",
+   "tier": "medium",
+   "source": "synthetic"
+  },
+  {
+   "id": "m-05-hydraulic-block-4140",
+   "tier": "medium",
+   "source": "synthetic"
+  },
+  {
+   "id": "m-06-large-plate-40-holes",
+   "tier": "medium",
+   "source": "synthetic"
+  },
+  {
+   "id": "m-07-tiny-contact-block",
+   "tier": "medium",
+   "source": "synthetic"
+  },
+  {
+   "id": "m-08-actuator-housing",
+   "tier": "medium",
+   "source": "catalogue"
+  },
+  {
+   "id": "m-09-sensor-cube",
+   "tier": "medium",
+   "source": "catalogue"
+  },
+  {
+   "id": "m-10-finned-support",
+   "tier": "medium",
+   "source": "catalogue"
+  },
+  {
+   "id": "m-11-ribbed-clevis",
+   "tier": "medium",
+   "source": "catalogue"
+  },
+  {
+   "id": "p-01-nist-d2mi-bracket",
+   "tier": "hard",
+   "source": "public-real"
+  },
+  {
+   "id": "p-02-nist-mtc-plate",
+   "tier": "medium",
+   "source": "public-real"
+  },
+  {
+   "id": "p-03-rptu-step-block",
+   "tier": "easy",
+   "source": "public-real"
+  },
+  {
+   "id": "p-04-rptu-freeform-pocket",
+   "tier": "medium",
+   "source": "public-real"
+  },
+  {
+   "id": "p-05-rptu-round-pocket-pins",
+   "tier": "hard",
+   "source": "public-real"
+  },
+  {
+   "id": "x-01-thinwall-housing",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "x-02-ss-flange",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "x-03-ribbed-heatsink",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "x-04-blended-cover",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "x-05-angled-bracket",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "x-06-bearing-housing-32h7",
+   "tier": "hard",
+   "source": "synthetic"
+  },
+  {
+   "id": "x-07-octagonal-housing",
+   "tier": "hard",
+   "source": "catalogue"
+  }
+ ]
+}

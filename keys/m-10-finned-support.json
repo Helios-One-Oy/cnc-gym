@@ -1,0 +1,58 @@
+{
+ "id": "m-10-finned-support",
+ "tier": "medium",
+ "source": "catalogue",
+ "stock": "Pre-sized 6061-T6 blank 80 x 80 x 70 mm (3.150 x 3.150 x 2.756 in), all faces finished; the 80 x 80 x 16 base and the fin tops (blank top Z0) stay as supplied; the 64 x 72 upper prism is milled from the blank",
+ "expected_setups": [
+  "Op1: vise, top up, grip only the 16 mm square base flange (about 10-12 mm in the jaws on parallels; jaw tops at least 3 mm below Z-54 so the tool can finish the flange top), XY zero probed at part centre, Z0 on the blank top; upper prism 64 x 72 to Z-54, flange top Z-54, then the three through channels",
+  "Op2: +Y face up, part on its side, jaws on the fin tops Z0 and the bottom Z-70 (moderate force; the four fin tops are coplanar), parallels under the base flange face, stop against a base X face; +Y obround pocket. Also acceptable: jaws on the base flange X faces with the body overhanging",
+  "Op3: -Y face up, same holding; -Y obround pocket"
+ ],
+ "setup_notes": [
+  "3+2 on a trunnion or a 4th axis/tombstone is an accepted alternative"
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "profile",
+   "intended_process": "Op1, before the channels (outer fins still backed by solid): 2D adaptive rough in Z steps with a 3/4 in (or 1/2 in) 3FL aluminum end mill of at least 57 mm (2.25 in) reach, leave ~0.25 mm; finish walls by contour (climb); check holder clearance at full depth",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "step",
+   "intended_process": "Op1: floor finish with the F01 flat end mill; jaws below Z-54",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "slot",
+   "intended_process": "Op1 after F01: rough each channel with a 3/8 in end mill (adaptive/trochoidal entering from the open X end) or a 1/2 in end mill slotting down the centre, leaving ~0.3-0.5 mm on every fin wall; rough all three channels before finishing any fin; finish fin walls with light radial passes (climb) in 2 Z steps, then the floors; flat end mill; deburr channel exits",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "fin",
+   "intended_process": "Formed by F01 and F03: 3:1 height/thickness, stiff enough in 6061 but finish each fin on its second side with light passes after the neighbouring channels are roughed (thin or weak state last); tolerance ±0.127 on 6 mm holds with a normal finish pass",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "pocket",
+   "intended_process": "Op2/Op3: 2D pocket/adaptive with a 1/2 in end mill (radius < 0.8 x R10), helical/ramp entry, leave ~0.2 mm, finish contour and floor; 3/8 in also acceptable",
+   "acceptable_alternatives": [
+    "3/8 in also acceptable"
+   ],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "6 mm fins 18 mm tall: rough all channels before finishing any fin wall."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

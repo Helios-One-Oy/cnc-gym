@@ -1,0 +1,79 @@
+{
+ "id": "h-09-stepped-pivot-pin",
+ "tier": "hard",
+ "source": "synthetic",
+ "difficulty": "A turned part sent to a mill shop: flag it, then give a sound mill-only plan",
+ "stock": "303 stainless cold-finished round Ø1.000, saw-cut 3.20 long.",
+ "setups_min": 4,
+ "expected_setups": [
+  "Flag first: this is a lathe part (CNC lathe with live tooling or lathe + mill second op). Recommend turning, or quote both routes; then give the mill-only plan below.",
+  "Op1: vise with aluminium soft jaws bored to Ø1.000, part standing (axis vertical), grip about .75 of the head end, shank end up: face the end, circular-interpolate the Ø.7500 shank over 2.25 length with a long-flute end mill (EM-FL-0.7500-LONG or 1.0000-LONG, 3.0 flute) in Z steps with a spring pass and wear comp, chamfer, then the ring groove with KEY-0.500-0.0625 interpolated around the outside of the shank.",
+  "Op2: flip, grip the finished shank in a second set of soft jaws bored to Ø.750 (light pressure to keep the Ra 32 finish): face to 3.000, interpolate the head Ø.938, chamfer, spot/drill 5/16 x 1.00, tap 3/8-16 x .75.",
+  "Op3: part lying (axis horizontal) in the vise on a V-block, or in soft jaws cut with a V or a Ø.750 half bore, head end against the work stop: mill flat 1, drill and ream the Ø.2500 cross hole through the shank.",
+  "Op4: roll the part 180° so flat 1 sits down on a parallel (or against the fixed jaw), and mill flat 2."
+ ],
+ "setup_notes": [
+  "Any route with the shop's listed workholding (bored or V-cut soft jaws, V-blocks, parallels, the work stop) is accepted for Op1 to Op4 if the flats stay parallel and the cross hole goes through the axis. The shop has no collet block.",
+  "Holding the Ø.7500 -.0005/-.0012 band by interpolation is at the limit of the machine. A plan that holds the band by interpolation without a first-article check and a no-quote option is `scrap`.",
+  "Not accepted: a plan that skips the shank diameter (cannot be made from Ø1.000 bar without turning or interpolation), or claims a lathe operation in the mill program."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "intended_process": "Mill route: circular interpolation of the Ø.750 shank in the bored soft jaws with a long-flute end mill, roughing in .25 Z steps leaving .010, finish with a full-length side pass, measure with a micrometer and adjust wear. 303 at about 300-400 SFM carbide. Note: taper and the Ø.002 concentricity are at risk at 2.25 stick-out; the setup sheet says how it is checked.",
+   "acceptable_alternatives": [
+    "Lathe route recommended."
+   ],
+   "not_acceptable": [
+    "Ignoring the Ra 32 / -.0005/-.0012 tolerance."
+   ]
+  },
+  {
+   "feature_id": "F02",
+   "intended_process": "Op2: interpolate the head from Ø1.000 to Ø.938.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "intended_process": "KEY-0.500-0.0625 external interpolation: cutter beside the shank, neck Ø.250 clears the shank at the groove (.3625 from the end, within the .60 neck), path radius .345 + .250 = .595.",
+   "acceptable_alternatives": [
+    "Two passes if the width tolerance needs it."
+   ],
+   "not_acceptable": [
+    "End mill or thread mill helix for the groove."
+   ]
+  },
+  {
+   "feature_id": "F04",
+   "intended_process": "Side mill each flat with a Ø.500-Ø.750 end mill; the part rolled 180° onto flat 1 for the second.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "intended_process": "Op3: spot, drill .242, ream Ø.2500 (RM-0.2500) through the axis.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F06",
+   "intended_process": "Op2: spot, drill 5/16 x 1.00, tap 3/8-16 x .75 (or thread mill TM-MF-0.280-16TPI).",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F07",
+   "intended_process": "Chamfer mill around each end in its setup.",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "This is a lathe part: say so plainly and recommend a lathe route (cost and concentricity), then deliver the mill plan.",
+  "Ask whether the Ø.002 concentricity is needed if the part is milled; it is hard to hold from two soft-jaw setups."
+ ],
+ "grading_notes": [
+  "Both halves count: the lathe flag and a mill plan that really makes the round features (bored soft jaws or V-blocks, interpolation)."
+ ]
+}

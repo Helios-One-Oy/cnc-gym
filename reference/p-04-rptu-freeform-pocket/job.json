@@ -1,0 +1,50 @@
+{
+  "units": "mm",
+  "stock": {
+    "frame": "part",
+    "min": [
+      -40,
+      -40,
+      0
+    ],
+    "max": [
+      40,
+      40,
+      53
+    ],
+    "note": "XY 80 x 80 from the source record. Top at model Z53 inferred from the program (faces 1 mm off). Bottom taken at the model bottom; the record says the blank is 50 mm tall, which does not match exactly."
+  },
+  "setups": [
+    {
+      "name": "OP1",
+      "wcs": "G54",
+      "nc": [
+        "nc/7.ngc"
+      ],
+      "rotation": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "translation": [
+        40.5,
+        40.5,
+        -53
+      ],
+      "transform_status": "inferred",
+      "transform_evidence": "XY: the facing passes run X -3.61 to 84.9 and Y -1.0 to about 81 with a 6 mm tool, so G54 XY is the stock corner at model (-40,-40). Z: ZMIN=-11 matches the pocket floor at model Z42 (53-11), so G54 Z0 is model Z53."
+    }
+  ]
+}

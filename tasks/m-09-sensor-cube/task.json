@@ -1,0 +1,60 @@
+{
+ "id": "m-09-sensor-cube",
+ "name": "Sensor cube",
+ "tier": "medium",
+ "source": "catalogue",
+ "material": "6061-T6 aluminum",
+ "quantity": 5,
+ "units": {
+  "design": "mm (metric drawing)",
+  "step_file": "mm, origin at top-face centre, +Z up, part occupies Z -70..0"
+ },
+ "size": "80 x 80 x 70 mm (3.150 x 3.150 x 2.756 in)",
+ "bounding_box_in": [
+  3.1496,
+  3.1496,
+  2.7559
+ ],
+ "bounding_box_mm": [
+  80.0,
+  80.0,
+  70.0
+ ],
+ "default_tolerance": "±0.127 mm (±.005 in) unless noted",
+ "notes": [
+  "No chamfers or edge breaks unless specified; remove burrs only.",
+  "Metric part: all dimensions in mm; inch values in brackets are conversions. STEP in mm, origin X0 Y0 Z0 at the centre of the top face, +Z up; the part occupies X/Y -40..40, Z -70..0.",
+  "Only the listed features are required: no bottom cuts, exterior facing, fillets, chamfers, threads or through holes. The side-pocket islands stay flush with the side faces."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "counterbore",
+   "key_dims": "Ø42 x 5 deep [Ø1.654 x 0.197], flat floor at Z-5",
+   "location": "top face, concentric X0 Y0"
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "key_dims": "Ø32 [Ø1.260] to total depth 16 [0.630] from Z0, flat floor at Z-16",
+   "location": "top, concentric X0 Y0, below F01"
+  },
+  {
+   "feature_id": "F03",
+   "type": "blind_hole",
+   "qty": 4,
+   "key_dims": "Ø14 x 6 deep [Ø0.551 x 0.236], flat bottom",
+   "location": "top face, X±26 Y±26"
+  },
+  {
+   "feature_id": "F04",
+   "type": "pocket",
+   "qty": 4,
+   "key_dims": "44 wide x 40 high [1.732 x 1.575], corner R8 [R0.315], 6 deep [0.236], flat floor; Ø10 [Ø0.394] round island left flush with the side face",
+   "location": "each side face ±X, ±Y: centred horizontally, centre Z-34 (Z -54..-14); floors at X/Y ±34"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

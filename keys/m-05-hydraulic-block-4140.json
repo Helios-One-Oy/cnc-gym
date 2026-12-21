@@ -1,0 +1,66 @@
+{
+ "id": "m-05-hydraulic-block-4140",
+ "tier": "medium",
+ "source": "synthetic",
+ "stock": "Pre-squared 4140 PH blank 3.00 x 2.00 x 2.00, all six faces finished by the supplier",
+ "expected_setups": [
+  "Op1: vise, top up: top NPT ports (drill, then cross holes after the passage exists or with reduced breakout feed)",
+  "Op2: vise, +X end up (part standing, located on the finished faces): 3/8 NPT end port and the Ø.3125 x 2.50 main passage",
+  "Op3: vise, -Y side up: side port and cross hole",
+  "Op4: vise, bottom up: 5/16-18 mounting taps"
+ ],
+ "setup_notes": [
+  "Order that is best: main passage (Op2) before the cross holes that break into it; any order is accepted if breakout feeds are reduced and it is stated. A 4th axis/tombstone combining sides is also accepted."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "blind_hole",
+   "intended_process": "Op2: spot, carbide drill Ø.3125 with through-coolant to 2.50 (or a stub pilot then long drill with G83 pecks); 4140 PH cutting data (~250-300 SFM carbide)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "tapped_hole",
+   "intended_process": "Op2: drill 37/64 x .75 (before the passage drill so the passage drill starts in the port floor, or after with a pilot), optional 3/8 NPT taper pipe reamer, then 3/8-18 NPT thread mill (preferred in pre-hard) or NPT taper tap to gauge depth",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "tapped_hole",
+   "intended_process": "Op1: spot, drill 7/16 x .69, 1/4-18 NPT thread mill or taper tap to gauge depth",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "blind_hole",
+   "intended_process": "Op1: carbide drill Ø.250 from the port floor into the passage, reduce feed at breakout; deburr the intersection (back-deburr tool or ball brush)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "intended_process": "Op3: spot, drill 7/16 x .69, Ø.250 cross hole to Y+.125 with reduced breakout feed, 1/4 NPT thread mill or tap",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F06",
+   "type": "tapped_hole",
+   "intended_process": "Op4: spot, drill F (.257) x .70, rigid tap 5/16-18 x .50 (spiral point, reduced speed for 30 HRC) or thread mill",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Hydraulic part: passage intersections must be deburred and free of chips; say how.",
+  "Ø.3125 x 2.50 deep in 28-32 HRC steel: drill choice, coolant and pecks matter.",
+  "Drill the main passage before the cross holes, or reduce breakout feeds and state it."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

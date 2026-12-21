@@ -1,0 +1,78 @@
+{
+ "id": "h-07-micro-nozzle-block-17-4",
+ "name": "Micro nozzle block",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "17-4 PH stainless, condition H1150",
+ "quantity": 25,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "1.50 x 1.00 x .875",
+ "bounding_box_in": [
+  1.5,
+  1.0,
+  0.875
+ ],
+ "bounding_box_mm": [
+  38.1,
+  25.4,
+  22.225
+ ],
+ "default_tolerance": "±.003 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Nozzle holes Ø.040 +.001/-.000, position Ø.003, burr-free where they break into the pocket.",
+  "Pocket floor and slot Ra 32; pocket corners R.070 max.",
+  "No burrs inside the pocket: parts are flow tested."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "1.500 x 1.000 x .875",
+   "tolerance": "±.002"
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "key_dims": ".800 x .500 x .600 deep, corners R.070 max",
+   "location": "top, centred",
+   "tolerance": "±.001"
+  },
+  {
+   "feature_id": "F03",
+   "type": "slot",
+   "key_dims": ".140 wide x .500 long x .080 deep, full radius ends, in the pocket floor",
+   "location": "pocket floor, centred, along X",
+   "tolerance": "width .140 +.002/-.000"
+  },
+  {
+   "feature_id": "F04",
+   "type": "through_hole",
+   "qty": 5,
+   "key_dims": "Ø.040 from the +Y face into the pocket (.250 wall)",
+   "location": "+Y face, Z.575, X -.300 -.150 0 .150 .300",
+   "tolerance": "Ø.040 +.001/-.000, position Ø.003"
+  },
+  {
+   "feature_id": "F05",
+   "type": "through_hole",
+   "key_dims": "Ø.0625 from the +X end into the pocket",
+   "location": "+X end, Y0 Z.575"
+  },
+  {
+   "feature_id": "F06",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "2-56 UNC-2B x .15 deep, drill #50 x .22",
+   "location": "top, X±.600 Y±.350"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

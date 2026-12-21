@@ -1,0 +1,66 @@
+CNC Gym third-party notices
+
+Most of this repository is the work of Helios One. The files listed below come from other sources.
+They keep their own terms. The licence of the rest of the repository does not apply to them.
+
+
+1. NIST Smart Manufacturing Systems (SMS) Test Bed
+
+Source: NIST SMS Test Bed, Technical Data Packages, https://github.com/usnistgov/smstestbed (tdp/).
+Courtesy of the National Institute of Standards and Technology. Use of the NIST logo is not allowed.
+No endorsement by NIST is implied.
+
+Files:
+- tasks/p-01-nist-d2mi-bracket/part.step: the published 827-9999-904.stp (tdp/d2mi), byte for byte.
+- reference/p-01-nist-d2mi-bracket/nc/O1001_OP1.nc, O1002_OP2.nc, O1003_FIXT.nc: the three published
+  programs, byte for byte, renamed.
+- reference/p-01-nist-d2mi-bracket/setup_sheet.md: the text of the three published setup sheets.
+- tasks/p-02-nist-mtc-plate/part.step: from the plate model of the box assembly (tdp/mtc).
+- reference/p-02-nist-mtc-plate/nc/PLATE-1.nc: NIST_MTC_CRADA_PLATE-1.NC, byte for byte, renamed.
+
+Changed by CNC Gym on 2026-12-21:
+- The NC files were renamed.
+- setup_sheet.md is text extracted from the setup sheets. The programmer name was removed.
+- tasks/p-02-nist-mtc-plate/part.step was re-exported with only the plate solid (the largest of five
+  solids). The file name, time stamp, product name and exporter strings in its header were blanked.
+- The task text, previews and reference files other than those above are CNC Gym work.
+
+The NIST notice, word for word:
+
+NIST-developed software is provided by NIST as a public service. You may use, copy and distribute copies
+of the software in any medium, provided that you keep intact this entire notice. You may improve, modify
+and create derivative works of the software or any portion of the software, and you may copy and
+distribute such modifications or works. Modified works should carry a notice stating that you changed
+the software and should note the date and nature of any such change. Please explicitly acknowledge the
+National Institute of Standards and Technology as the source of the software. NIST-developed software is
+expressly provided "AS IS." NIST MAKES NO WARRANTY OF ANY KIND, EXPRESS, IMPLIED, IN FACT OR ARISING BY
+OPERATION OF LAW, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, NON-INFRINGEMENT AND DATA ACCURACY. NIST NEITHER REPRESENTS NOR WARRANTS THAT THE
+OPERATION OF THE SOFTWARE WILL BE UNINTERRUPTED OR ERROR-FREE, OR THAT ANY DEFECTS WILL BE CORRECTED.
+NIST DOES NOT WARRANT OR MAKE ANY REPRESENTATIONS REGARDING THE USE OF THE SOFTWARE OR THE RESULTS
+THEREOF, INCLUDING BUT NOT LIMITED TO THE CORRECTNESS, ACCURACY, RELIABILITY, OR USEFULNESS OF THE
+SOFTWARE. You are solely responsible for determining the appropriateness of using and distributing the
+software and you assume all risks associated with its use, including but not limited to the risks and
+costs of program errors, compliance with applicable laws, damage to or loss of data, programs or
+equipment, and the unavailability or interruption of operation. This software is not intended to be used
+in any situation where a failure could cause risk of injury or damage to property. The software
+developed by NIST employees is not subject to copyright protection within the United States.
+
+
+2. RPTU benchmark dataset (Zenodo 17035762)
+
+Source: Marius Schmitz, Jan Mertes, Felix Schillinger, Marcel Wagner (RPTU Kaiserslautern-Landau).
+"Benchmark Dataset of 10 Multi-Feature Models for Single-Setup 3-Axis Milling". Zenodo, 2025.
+https://doi.org/10.5281/zenodo.17035762
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Files:
+- tasks/p-03-rptu-step-block/part.step: the published 3.step, byte for byte.
+- tasks/p-04-rptu-freeform-pocket/part.step: the published 7.step, byte for byte.
+- tasks/p-05-rptu-round-pocket-pins/part.step: the published 9.step, byte for byte.
+- reference/p-03-rptu-step-block/nc/3.ngc, reference/p-04-rptu-freeform-pocket/nc/7.ngc and
+  reference/p-05-rptu-round-pocket-pins/nc/9.ngc: the published programs, byte for byte.
+
+What CNC Gym changed: the files were placed in new folders. The task text (task.json), the previews and the
+reference files job.json, tools.json, summary.json and NOTES.md are CNC Gym work based on the source. The
+task text adds a quantity, tolerances and a material where the source gives none, and says so.

@@ -1,0 +1,70 @@
+{
+ "id": "e-04-delrin-label-plate",
+ "name": "Delrin sensor plate",
+ "tier": "easy",
+ "source": "synthetic",
+ "material": "Delrin 150 (acetal homopolymer), natural",
+ "quantity": 20,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "5.00 x 3.00 x .500",
+ "bounding_box_in": [
+  5.0,
+  3.0,
+  0.5
+ ],
+ "bounding_box_mm": [
+  127.0,
+  76.2,
+  12.7
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Thickness .500 ±.010.",
+  "Engrave 'HX-204 REV A' .010 deep, .16 tall characters, centred X1.750 Y0 (text modeled as a .010 deep cut)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "pocket",
+   "key_dims": "3.000 x 1.500 x .200 deep, corner R.125, flat floor",
+   "location": "centre X-.500 Y0"
+  },
+  {
+   "feature_id": "F02",
+   "type": "through_hole",
+   "qty": 4,
+   "key_dims": "Ø.266 thru (letter H, 1/4 clearance)",
+   "location": "X±2.125 Y±1.125"
+  },
+  {
+   "feature_id": "F03",
+   "type": "through_hole",
+   "qty": 2,
+   "key_dims": "Ø.2500 thru locating holes",
+   "location": "X+1.750 Y±.600",
+   "tolerance": "Ø.2500 +.002/-.000"
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "8-32 UNC-2B thru, tap drill #29 (.136)",
+   "location": "X-1.250 and X+.250, Y±1.100"
+  },
+  {
+   "feature_id": "F05",
+   "type": "engraving",
+   "key_dims": "'HX-204 REV A', .16 tall, .010 deep",
+   "location": "top face centred X+1.750 Y0"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

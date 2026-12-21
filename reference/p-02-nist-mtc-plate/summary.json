@@ -1,0 +1,7 @@
+{
+  "task": "p-02-nist-mtc-plate",
+  "setups": 1,
+  "tools": 7,
+  "cycle_time_min": null,
+  "questions": []
+}

@@ -1,0 +1,39 @@
+{
+  "units": "inch",
+  "stock": null,
+  "stock_note": "Not stated in the source. OP1 Z0 is 0.643 in above the stock bottom; first face passes at Z.1196 and Z.05 suggest a blank about 0.80 to 0.85 in thick.",
+  "setups": [
+    {
+      "name": "FIXT",
+      "workpiece": "fixture plate (separate stock, not the part)",
+      "wcs": "G54",
+      "nc": [
+        "nc/O1003_FIXT.nc"
+      ],
+      "zero": "X0 0.100 in -X from RH end of fixture plate; Y0 0.720 in -Y from far edge; Z0 0.168 in below top of fixture plate",
+      "rotation": null,
+      "translation": null
+    },
+    {
+      "name": "OP1",
+      "wcs": "G54",
+      "nc": [
+        "nc/O1001_OP1.nc"
+      ],
+      "zero": "X0 0.100 in +X from LH end of stock; Y0 0.720 in -Y from far edge of stock; Z0 0.643 in above bottom of stock",
+      "rotation": null,
+      "translation": null
+    },
+    {
+      "name": "OP2",
+      "wcs": "G54",
+      "nc": [
+        "nc/O1002_OP2.nc"
+      ],
+      "zero": "Same as fixture program: X0 0.625 in +X from CL of LH locating pin; Y0 0.495 in -Y from CL of far locating pins; Z0 0.168 in below top of fixture plate",
+      "rotation": null,
+      "translation": null
+    }
+  ],
+  "transform_note": "Rotation and translation from the part model to each setup frame were not established. The zero descriptions are from the setup sheets."
+}

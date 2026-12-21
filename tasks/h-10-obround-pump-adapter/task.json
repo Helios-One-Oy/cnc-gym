@@ -1,0 +1,92 @@
+{
+ "id": "h-10-obround-pump-adapter",
+ "name": "Obround pump adapter",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 30,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "5.000 x 3.000 x .750",
+ "bounding_box_in": [
+  5.0,
+  3.0,
+  0.75
+ ],
+ "bounding_box_mm": [
+  127.0,
+  76.2,
+  19.05
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Datum A = top face. Datum B = Ø.7500 bore. Datum C = .3750 slot (clocking).",
+  "Bottom spigot recess Ø2.000 and the two bottom Ø.2500 dowel holes: position Ø.002 |A|B|C|.",
+  "Thickness .750 ±.001; bottom parallel to A within .001.",
+  "Outline: full radius R1.500 ends, no flats other than the two long sides."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "top and bottom, .750 thick",
+   "tolerance": ".750 ±.001, parallel .001"
+  },
+  {
+   "feature_id": "F02",
+   "type": "profile",
+   "key_dims": "obround 5.000 x 3.000, R1.500 ends"
+  },
+  {
+   "feature_id": "F03",
+   "type": "through_hole",
+   "key_dims": "datum B: Ø.7500 thru",
+   "location": "X0 Y0",
+   "tolerance": "Ø.7500 +.0008/-.0000"
+  },
+  {
+   "feature_id": "F04",
+   "type": "slot",
+   "key_dims": "datum C: .3750 wide x .750 long thru, full radius ends, along X",
+   "location": "X+1.750 Y0",
+   "tolerance": "width .3750 +.0008/-.0000"
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "qty": 4,
+   "key_dims": "1/4-20 UNC-2B thru",
+   "location": "top, Ø2.500 bolt circle at 45°"
+  },
+  {
+   "feature_id": "F06",
+   "type": "counterbore",
+   "key_dims": "spigot recess Ø2.000 x .200 deep from the bottom, flat floor",
+   "location": "bottom, concentric to B",
+   "tolerance": "Ø2.000 +.002/-.000; position Ø.002 |A|B|C|"
+  },
+  {
+   "feature_id": "F07",
+   "type": "blind_hole",
+   "qty": 2,
+   "key_dims": "Ø.2500 +.0005/-.0000 x .40 deep from the bottom",
+   "location": "bottom, X-1.875 Y±.750",
+   "tolerance": "position Ø.002 |A|B|C|"
+  },
+  {
+   "feature_id": "F08",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "10-32 UNF-2B x .40 deep from the bottom",
+   "location": "bottom, X0 Y±1.250"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

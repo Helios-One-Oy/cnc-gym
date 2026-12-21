@@ -1,0 +1,82 @@
+{
+ "id": "x-02-ss-flange",
+ "name": "Stainless hub flange",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "304 stainless steel (annealed)",
+ "quantity": 10,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "Ø5.000 x 1.250 (flange .500 thick, hub Ø2.500)",
+ "bounding_box_in": [
+  5.0,
+  5.0,
+  1.25
+ ],
+ "bounding_box_mm": [
+  127.0,
+  127.0,
+  31.75
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "bottom face and hub top to 1.250 overall",
+   "tolerance": "1.250 ±.003; flange thickness .500 ±.003"
+  },
+  {
+   "feature_id": "F02",
+   "type": "step",
+   "key_dims": "flange OD Ø5.000 profile"
+  },
+  {
+   "feature_id": "F03",
+   "type": "boss",
+   "key_dims": "hub Ø2.500 x .750 tall"
+  },
+  {
+   "feature_id": "F04",
+   "type": "fillet",
+   "key_dims": "R.060 at hub-to-flange junction"
+  },
+  {
+   "feature_id": "F05",
+   "type": "through_hole",
+   "key_dims": "bore Ø1.5000 thru",
+   "tolerance": "Ø1.5000 +.0010/-.0000 (H7-like); perpendicular to flange bottom .0005",
+   "finish": "Ra 32 µin"
+  },
+  {
+   "feature_id": "F06",
+   "type": "chamfer",
+   "key_dims": ".030 x 45° both bore ends, flange OD top edge, hub top edge"
+  },
+  {
+   "feature_id": "F07",
+   "type": "through_hole",
+   "qty": 6,
+   "key_dims": "Ø.406 thru (13/32, 3/8 bolt clearance)",
+   "location": "on Ø4.000 BC, equally spaced starting at 30°",
+   "tolerance": "position Ø.010"
+  },
+  {
+   "feature_id": "F08",
+   "type": "slot",
+   "key_dims": "face O-ring groove on bottom face, ID Ø1.875, width .195, depth .104",
+   "tolerance": "width .195 +.005/-.000, depth .104 ±.002",
+   "finish": "Ra 32 µin groove walls/floor"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

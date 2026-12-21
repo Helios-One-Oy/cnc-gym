@@ -1,0 +1,38 @@
+{
+  "id": "p-02-nist-mtc-plate",
+  "tier": "medium",
+  "source": "public-real",
+  "basis": "Based on the human-written program NIST_MTC_CRADA_PLATE-1.NC from the NIST/MTC data package (one operation, 7 tools: 3 in face mill, 1/2, 1/4, 1/8 and .093 in end mills, 1/2 and 1/8 in spot drills). The workholding is not documented in the package; the setups below are CNC Gym judgement.",
+  "stock": "Aluminium plate blank at about 5 mm thick, larger than 120 x 71.16 in XY (the 1/2 in end mill profiles around the outline with its centre out to about X 129 mm, so the blank is oversize). Exact blank size: not stated in the source.",
+  "expected_setups": [
+    "One setup as in the source: plate held flat on a sacrificial sub-plate or fixture (screws or clamps outside the profile, or vacuum), top up. Skim face at Z0 with a 3 in face mill; profile and pockets cut 0.21 in deep (through the 5 mm plate into the sub-plate).",
+    "Acceptable alternative: two setups in a vise, OP1 machines everything but leaves tabs or a skin, OP2 removes them, as long as the thin plate is supported against chatter.",
+    "Not acceptable: a thin 5 mm plate cut through while held only on its edges in a vise with no support underneath."
+  ],
+  "features": [
+    {
+      "feature_id": "F01",
+      "intended_process": "Profile with a 1/2 in end mill, ramped or helical entry, multiple Z steps, through into a sacrificial plate. Finish pass with small stock to leave."
+    },
+    {
+      "feature_id": "F02",
+      "intended_process": "Pocket with a 1/4 in end mill, then 1/8 in for small corners, through."
+    },
+    {
+      "feature_id": "F03",
+      "intended_process": "Holes up to Ø5 mm: circular interpolation with 1/8 or .093 in end mills as the source did, or spot and drill. Countersinks with a 1/2 in 90 deg spot drill."
+    },
+    {
+      "feature_id": "F04",
+      "intended_process": "Cut-through text with the .093 in end mill; shallow marking with a 1/8 in spot drill."
+    }
+  ],
+  "flags": [
+    "Spindle: the source runs 12,000 rpm; the VF-2 maximum is 8,100 rpm.",
+    "Workholding for a thin through-cut plate must be stated.",
+    "Loose letter counters: say how they are retained or that they fall out."
+  ],
+  "human_reference": "reference/p-02-nist-mtc-plate/",
+  "licence": "NIST public data (package notice: use, copy, distribute and modify allowed if the notice is kept and changes are marked).",
+  "attribution": "Source: NIST Smart Manufacturing Systems (SMS) Test Bed, Technical Data Packages, https://github.com/usnistgov/smstestbed (tdp/). Courtesy of the National Institute of Standards and Technology. Changed by CNC Gym on 2026-12-21: see notes. Use of the NIST logo is not allowed; no endorsement by NIST is implied."
+}

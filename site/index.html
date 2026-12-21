@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNC Gym: a benchmark for AI CNC programming</title>
+<meta name="description" content="CNC Gym tests whether an AI agent can program a 3-axis mill: G-code, a setup sheet and a process plan for a job shop.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="mark">CNC Gym</p>
+    <nav aria-label="Sections">
+      <a href="#board">Board</a>
+      <a href="#grid">By task</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#method">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Can an AI program a CNC mill?</h1>
+    <p class="lede">An agent gets a part, a Haas VF-2, a tool crib and Python. No CAM system. It hands back G-code, a setup sheet and a process plan. A simulation gate checks the programs. A judge model grades the ones that pass against a hidden answer key.</p>
+  </section>
+
+  <p id="notice" class="notice" hidden></p>
+
+  <section id="board" aria-labelledby="board-h">
+    <h2 id="board-h">Leaderboard</h2>
+    <p class="sub">Share of tasks per grade. Ranked by Graded A, then by score. <span id="generated"></span></p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="board-h">
+      <table class="board">
+        <thead>
+          <tr class="group">
+            <td colspan="5" id="group-lead"></td>
+            <th scope="colgroup" colspan="3" class="split lt">Graded A by tier</th>
+            <td colspan="3"></td>
+          </tr>
+          <tr>
+            <th scope="col" class="l">Model</th>
+            <th scope="col" class="good">Graded A</th>
+            <th scope="col">Graded B or C</th>
+            <th scope="col">Graded D or failed</th>
+            <th scope="col" title="Mean task score, 0 to 100">Score</th>
+            <th scope="col" class="priv" id="priv-h" hidden>Private set (7), graded A</th>
+            <th scope="col" class="split">Easy</th>
+            <th scope="col">Medium</th>
+            <th scope="col">Hard</th>
+            <th scope="col">Minutes</th>
+            <th scope="col">Output tokens</th>
+            <th scope="col">Tasks</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <dl class="defs">
+      <div><dt><span class="sw g-a"></span>Graded A</dt><dd>The judge model found no unsafe, scrap or wrong-process finding against the key. Not verified by a machinist or on a machine. The range under it is the 95 percent interval.</dd></div>
+      <div><dt><span class="sw g-s"></span>Graded B or C</dt><dd>As written it would make a bad part or break a tool, uses a wrong process for a feature, or has too many quality problems.</dd></div>
+      <div><dt><span class="sw g-f"></span>Graded D or failed</dt><dd>An unsafe finding (a crash, a wrong tool, a process that cannot make the part), no program that passed the gate, a timeout, or a voided run.</dd></div>
+      <div><dt>Score</dt><dd>A 100, B 70, C 35, anything else 0, averaged over the model's tasks.</dd></div>
+      <div id="priv-note" hidden><dt>Private set</dt><dd>7 tasks that are not published, run and graded the same way. Only the share graded A is shown.</dd></div>
+    </dl>
+    <p class="sub" id="partial-note" hidden>Partial: not scored on every task yet, or runs wait for the judge.</p>
+
+    <div id="refs" hidden>
+      <h3 id="ref-h" class="h-ref">Reference entries</h3>
+      <p class="sub">Not ranked. Each entry is compared with the model that ran most of the same tasks.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="ref-h">
+        <table class="board ref">
+          <thead>
+            <tr class="group">
+              <td colspan="4"></td>
+              <th scope="colgroup" colspan="4" class="split lt">Graded A on the same tasks</th>
+            </tr>
+            <tr>
+              <th scope="col" class="l">Entry</th>
+              <th scope="col" class="good">Graded A</th>
+              <th scope="col">Graded B or C</th>
+              <th scope="col">Graded D or failed</th>
+              <th scope="col" class="split">Same tasks</th>
+              <th scope="col">Entry</th>
+              <th scope="col" class="lt">Model</th>
+              <th scope="col">Model</th>
+            </tr>
+          </thead>
+          <tbody id="ref-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="grid" aria-labelledby="grid-h">
+    <h2 id="grid-h">By task</h2>
+    <p class="sub">Judge grade per run. <span id="grid-ref-note" hidden>Reference entries are right of the line.</span></p>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="cell s-a">A</span><span class="cell s-b">B</span><span class="cell s-c">C</span><span class="cell s-d">D</span>grade</li>
+      <li><span class="cell s-fail">&times;</span>gate fail</li>
+      <li><span class="cell s-none">&ndash;</span>timeout</li>
+      <li><span class="cell s-fail">!</span>voided (read a key, another run or the network)</li>
+      <li><span class="cell s-b">B<span class="oa" aria-hidden="true"></span></span>read outside its folder, not voided</li>
+    </ul>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="grid-h">
+      <table class="grid">
+        <thead id="grid-head"></thead>
+        <tbody id="grid-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tasks" aria-labelledby="tasks-h">
+    <h2 id="tasks-h">Tasks</h2>
+    <p class="sub" id="task-count"></p>
+    <ul class="cards" id="task-list"></ul>
+  </section>
+
+  <section id="method" aria-labelledby="method-h" class="method">
+    <h2 id="method-h">Method</h2>
+    <h3>The task</h3>
+    <p>Each task is one part a job shop could be asked to make: a STEP model, usually a drawing, the material, the quantity and the tolerances. It says what to make, never how. The shop is a Haas VF-2 3-axis mill with a vise and a fixed tool crib.</p>
+    <p>There are 37 public tasks. Helios One designed the e-, m-, x- and h- parts. The five p- parts are real parts published by NIST and RPTU. Seven more tasks are kept private.</p>
+    <h3>The agent</h3>
+    <p>The agent works alone in a folder with a shell and Python. It has no CAM system. Each run gets 45 minutes of wall-clock time, including model latency and gate runs. A run still going at 45 minutes scores 0. One attempt per task. Today the harness drives only the Claude Code CLI.</p>
+    <h3>The gate</h3>
+    <p>A checker simulates material removal with the real tool shapes, setup by setup. It fails programs that gouge the part, leave material on it, rapid through stock, hit stock with the holder, use a tool that is not in the crib, exceed the machine's limits or break the lint. It does not model the vise, clamps or fixtures. A package that fails scores 0.</p>
+    <h3>The judge</h3>
+    <p>Claude Opus 5.5, always at effort high, grades each package that passes from A to D against an answer key the agent never sees. It never learns which model made the package.</p>
+    <h3>Limits</h3>
+    <ul class="limits">
+      <li>Nothing has been cut on a machine.</li>
+      <li>Grades come from one judge model against keys written by Helios One. The judge is from the same model family as the models on the board.</li>
+      <li>The public keys are published, so public scores are open to memorisation. The private set is the check.</li>
+      <li>The gate does not model the vise, clamps or fixtures. It does not simulate cutter compensation or threads as threads.</li>
+      <li>One attempt per task. Gaps under about 15 points between two models are within noise.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by Helios One. Questions and results: <a href="https://github.com/Helios-One-Oy/cnc-gym/issues">open an issue on GitHub</a>.</p>
+    <p><a href="https://github.com/Helios-One-Oy/cnc-gym">github.com/Helios-One-Oy/cnc-gym</a></p>
+    <p>Parts from public sources carry their own credit lines in task.json.</p>
+  </div>
+</footer>
+
+<script src="tasks.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

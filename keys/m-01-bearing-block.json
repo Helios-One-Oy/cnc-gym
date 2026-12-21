@@ -1,0 +1,68 @@
+{
+ "id": "m-01-bearing-block",
+ "tier": "medium",
+ "source": "synthetic",
+ "stock": "Pre-squared 6061-T6 blank 3.00 x 2.50 x 1.030 (XY at finish size, bottom finished)",
+ "expected_setups": [
+  "Op1: vise, top (+Z) up; face, bores, 10-32 holes, dowel holes",
+  "Op2: vise, +Y face up (part on its side, located off the finished bore/top); 1/4-20 holes"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Face mill, finish pass",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "through_hole",
+   "intended_process": "Helical interpolate from solid with Ø.500 end mill (or spot + drill Ø.500 then interpolate) to Ø1.000 thru",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "counterbore",
+   "intended_process": "Rough by helical interpolation with Ø.500 end mill to ~Ø1.240, leave .010-.020 per side; finish bore with an adjustable fine boring head to size (in-process gauging), finish the shoulder floor with the end mill",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "chamfer",
+   "intended_process": "Chamfer mill circular interpolation after finish boring",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "intended_process": "Spot drill, drill #21 (.159) x .50, tap 10-32 x .38",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F06",
+   "type": "through_hole",
+   "intended_process": "Spot drill, drill letter C (.242) or 6.1 mm thru, ream Ø.2500 thru",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F07",
+   "type": "tapped_hole",
+   "intended_process": "Op2 on side: spot drill, drill #7 (.201) x .65, tap 1/4-20 x .50",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Bearing seat Ø1.2598 +.0010/-.0000 needs a finish method that holds .001 (boring head or controlled interpolation) and in-process gauging.",
+  "Side 1/4-20 holes need a second setup."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

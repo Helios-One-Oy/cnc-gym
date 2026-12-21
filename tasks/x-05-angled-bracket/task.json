@@ -1,0 +1,70 @@
+{
+ "id": "x-05-angled-bracket",
+ "name": "Sensor angle bracket",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 10,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "3.00 x 2.00 x 1.500 with a 30° face",
+ "bounding_box_in": [
+  3.0,
+  2.0,
+  1.5
+ ],
+ "bounding_box_mm": [
+  76.2,
+  50.8,
+  38.1
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Inclined face 30° ±0°15' to the bottom, flat within .002, Ra 63 µin.",
+  "Holes on the inclined face are perpendicular to it within .002."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "30° inclined face, 1.443 x 2.000, from X+.250 at the top down to X+1.500",
+   "tolerance": "angle ±0°15', flat .002"
+  },
+  {
+   "feature_id": "F02",
+   "type": "through_hole",
+   "key_dims": "Ø.500 thru, normal to the 30° face (exits bottom)",
+   "location": "centre of the incline",
+   "tolerance": "Ø.500 +.002/-.000, perpendicular to incline .002"
+  },
+  {
+   "feature_id": "F03",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "1/4-20 UNC-2B x .50, drill #7 x .65, normal to the 30° face",
+   "location": "incline centre ±.650 in Y"
+  },
+  {
+   "feature_id": "F04",
+   "type": "counterbore",
+   "qty": 2,
+   "key_dims": "Ø.281 thru, cbore Ø.438 x .250 (1/4 SHCS)",
+   "location": "top X-.900 Y±.600"
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "10-32 UNF-2B x .38, drill #21 x .50",
+   "location": "-X face Y±.600 Z.750"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

@@ -1,0 +1,67 @@
+{
+ "id": "m-03-clamp-jaw",
+ "name": "Clamp jaw",
+ "tier": "medium",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 4,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "6.00 x 1.75 x .750",
+ "bounding_box_in": [
+  6.0,
+  1.75,
+  0.75
+ ],
+ "bounding_box_mm": [
+  152.4,
+  44.45,
+  19.05
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "back face (-Z), flat"
+  },
+  {
+   "feature_id": "F02",
+   "type": "face",
+   "key_dims": "front face (+Z) to .750 thick",
+   "tolerance": ".750 ±.001, parallel to back .001"
+  },
+  {
+   "feature_id": "F03",
+   "type": "step",
+   "key_dims": "step .375 tall (Y) x .188 deep (Z) along full top edge",
+   "location": "top edge of front face",
+   "tolerance": "depth .188 ±.002, floor parallel to back .001"
+  },
+  {
+   "feature_id": "F04",
+   "type": "counterbore",
+   "qty": 2,
+   "key_dims": "Ø.531 thru, cbore Ø.812 x .500 deep (1/2 SHCS)",
+   "location": "X±1.9375 (3.875 spacing) Y-.150"
+  },
+  {
+   "feature_id": "F05",
+   "type": "through_hole",
+   "qty": 2,
+   "key_dims": "Ø.2500 thru dowel holes",
+   "location": "X±1.000 Y-.300",
+   "tolerance": "Ø.2500 +.0005/-.0000"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

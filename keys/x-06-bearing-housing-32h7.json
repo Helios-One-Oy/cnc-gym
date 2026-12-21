@@ -1,0 +1,74 @@
+{
+ "id": "x-06-bearing-housing-32h7",
+ "tier": "hard",
+ "source": "synthetic",
+ "stock": "Saw-cut 6061-T6 block 4.25 x 3.25 x 3.15",
+ "expected_setups": [
+  "Op1: vise, bottom up: face bottom (datum A)",
+  "Op2: flip, top up: face wall tops to 3.000, adaptive rough/finish the 2.50 wide channel between the walls, base top, counterbores, wall-top taps, outside profile",
+  "Op3: part standing on its -X end (bore axis vertical), located on the finished bottom and a side, clamped in the vise over the -X wall/base (the shop has no angle plate; the fixture plate with clamps and a 1-2-3 block is the listed alternative): rough both bores through both walls, finish both 32H7 bores in this ONE setup (long boring bar/fine boring head reaching the far wall, or bore + ream line-boring style) for coaxiality; retaining-ring groove and chamfer of the near (+X) wall",
+  "Op4: flip onto the +X end: groove and chamfer the -X wall bore (grooves need no coaxiality)"
+ ],
+ "setup_notes": [
+  "4th axis/trunnion boring from both sides is accepted only with probing/alignment that holds the .0005 coaxiality; boring each wall in separate vise setups is a defect."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Face mill both sides",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "intended_process": "Adaptive rough with a Ø.750 end mill (1.5-2xD reach), finish walls and base top",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "through_hole",
+   "intended_process": "Op3 (bore axis vertical): helical interpolate/drill + interpolate both walls to ~Ø1.24, semi-finish, then finish both bores in the same setup with an adjustable fine boring head (the far wall needs ~3.3 in reach below the near wall: long boring bar, check rigidity) or a line-bore approach; gauge each bore",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "slot",
+   "intended_process": "Retaining-ring groove/keyseat-type cutter (disc Ø≈1.0-1.2 that fits the Ø1.2598 bore, 1.30 mm width or narrower + second pass), circular interpolation with arc-in/out; near wall in Op3, far wall after flipping (Op4). Not acceptable: an end mill or a thread mill run as a helix",
+   "acceptable_alternatives": [],
+   "not_acceptable": [
+    "Not acceptable: an end mill or a thread mill run as a helix"
+   ]
+  },
+  {
+   "feature_id": "F05",
+   "type": "chamfer",
+   "intended_process": "Chamfer mill circular interpolation, each side in its setup",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F06",
+   "type": "counterbore",
+   "intended_process": "Op2: spot, drill 13/32 thru, interpolate the counterbore with a Ø.500 end mill",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F07",
+   "type": "tapped_hole",
+   "intended_process": "Op2: spot, drill #7 x .65, tap 1/4-20 x .50",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Two Ø32 H7 bores coaxial within .0005 in separate walls: finish both in one setup.",
+  "DIN 472 grooves need a groove (keyseat-type) cutter, not an end mill or a thread mill."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

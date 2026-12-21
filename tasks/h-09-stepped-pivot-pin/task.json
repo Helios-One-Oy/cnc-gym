@@ -1,0 +1,84 @@
+{
+ "id": "h-09-stepped-pivot-pin",
+ "name": "Stepped pivot pin",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "303 stainless steel",
+ "quantity": 40,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "Ø.938 x 3.000",
+ "bounding_box_in": [
+  0.812,
+  0.938,
+  3.0
+ ],
+ "bounding_box_mm": [
+  20.625,
+  23.825,
+  76.2
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Shank Ø.7500 -.0005/-.0012, Ra 32, concentric to the head within Ø.002.",
+  "Ring groove for an external retaining ring: groove Ø.690 ±.002, width .0625 +.003/-.000, lower flank .300 from the shank end.",
+  "Chamfers .030 x 45° at the shank end and the head end."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "turned_diameter",
+   "key_dims": "shank Ø.7500 x 2.250 long",
+   "tolerance": "Ø.7500 -.0005/-.0012, Ra 32"
+  },
+  {
+   "feature_id": "F02",
+   "type": "turned_diameter",
+   "key_dims": "head Ø.938 x .750 long",
+   "tolerance": "Ø.938 ±.002"
+  },
+  {
+   "feature_id": "F03",
+   "type": "groove",
+   "key_dims": "external ring groove Ø.690 x .0625 wide",
+   "location": "lower flank .300 from the shank end",
+   "tolerance": "Ø.690 ±.002, width .0625 +.003/-.000"
+  },
+  {
+   "feature_id": "F04",
+   "type": "flat",
+   "qty": 2,
+   "key_dims": "two wrench flats .812 across on the head",
+   "location": "head, normal to X",
+   "tolerance": ".812 ±.003"
+  },
+  {
+   "feature_id": "F05",
+   "type": "through_hole",
+   "key_dims": "Ø.2500 thru the shank",
+   "location": "Z1.750, along Y",
+   "tolerance": "Ø.2500 +.0010/-.0000, through the axis within .003"
+  },
+  {
+   "feature_id": "F06",
+   "type": "tapped_hole",
+   "key_dims": "3/8-16 UNC-2B x .75 deep, drill 5/16 x 1.00",
+   "location": "head end, on axis"
+  },
+  {
+   "feature_id": "F07",
+   "type": "chamfer",
+   "qty": 2,
+   "key_dims": ".030 x 45°",
+   "location": "shank end, head end"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

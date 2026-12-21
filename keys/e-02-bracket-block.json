@@ -1,0 +1,45 @@
+{
+ "id": "e-02-bracket-block",
+ "tier": "easy",
+ "source": "synthetic",
+ "stock": "Pre-squared 6061-T6 blank 4.00 x 2.00 x .780 (XY at finish size, bottom finished)",
+ "expected_setups": [
+  "Op1: vise on parallels clear of the slot, top up; face, pocket, slot, tapped holes"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Face mill, one finish pass",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "intended_process": "Rough with Ø.375 end mill (ramp/helical entry, adaptive or offset clearing), leave .010 walls/.005 floor; finish floor and walls with Ø.250 end mill (tool radius .125 < corner R.188)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "slot",
+   "intended_process": "Ø.250 end mill: helical/ramp entry, rough slot through in step-downs (part raised on parallels clear of the slot), finish both walls with a contour pass to size; do not plunge a slot-width tool",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "tapped_hole",
+   "intended_process": "Spot drill, drill #21 (.159) x .50 deep, tap 10-32 x .38 full thread",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "The .344 slot is through: the part must sit clear of the slot (parallels placed outside it)."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

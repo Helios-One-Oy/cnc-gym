@@ -1,0 +1,75 @@
+{
+ "id": "h-06-valve-cover-plate",
+ "name": "Valve cover plate",
+ "tier": "hard",
+ "source": "synthetic",
+ "material": "6061-T6 aluminum",
+ "quantity": 20,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "see drawing",
+ "bounding_box_in": [
+  5.25,
+  3.5,
+  0.5
+ ],
+ "bounding_box_mm": [
+  133.35,
+  88.9,
+  12.7
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4).",
+  "Customer supplied a STEP model and a drawing. Quote and program for production."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "plate 5.000 x 3.500 x .500 (per drawing)",
+   "tolerance": ".500 ±.005"
+  },
+  {
+   "feature_id": "F02",
+   "type": "pocket",
+   "key_dims": "3.000 x 1.750 x .250 deep, R.250",
+   "location": "top, centred"
+  },
+  {
+   "feature_id": "F03",
+   "type": "groove",
+   "key_dims": "O-ring face groove .125 wide x .075 deep, centreline 3.500 x 2.250, R.500",
+   "location": "top, around the pocket",
+   "tolerance": "width .125 +.003/-.000, depth .075 ±.002"
+  },
+  {
+   "feature_id": "F04",
+   "type": "through_hole",
+   "qty": 6,
+   "key_dims": "Ø.281 thru (per drawing: 6X)",
+   "location": "Y±1.450 row"
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "1/4-20 UNC-2B x .38 deep (per drawing)",
+   "location": "X±2.250 Y0"
+  },
+  {
+   "feature_id": "F06",
+   "type": "through_hole",
+   "qty": 2,
+   "key_dims": "Ø.2500 +.0005/-.0000 thru, dowel",
+   "location": "X0 Y±1.450"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

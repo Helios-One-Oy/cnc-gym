@@ -1,0 +1,28 @@
+{
+ "id": "fixture-plate2",
+ "name": "Plate with two holes (test fixture)",
+ "tier": "easy",
+ "source": "synthetic",
+ "material": "6061-T6 aluminium",
+ "quantity": 10,
+ "units": "inch",
+ "default_tolerance": "+/-0.005",
+ "notes": [
+  "Blank is 3.00 x 2.00 x 0.55 saw-cut plate, sides already to size."
+ ],
+ "features": [
+  {
+   "id": "F1",
+   "kind": "hole",
+   "size": "0.250 through",
+   "count": 2
+  },
+  {
+   "id": "F2",
+   "kind": "face",
+   "size": "top face to 0.500 thick"
+  }
+ ],
+ "licence": "CC0-1.0",
+ "attribution": "CNC Gym"
+}

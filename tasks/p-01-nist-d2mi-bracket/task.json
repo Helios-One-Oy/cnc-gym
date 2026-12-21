@@ -1,0 +1,76 @@
+{
+ "id": "p-01-nist-d2mi-bracket",
+ "name": "Avionics bracket with bosses and fins (NIST D2MI 827-9999-904)",
+ "tier": "hard",
+ "source": "public-real",
+ "material": "Aluminium (the source CAM file names 2024 aluminium; the data package itself does not state the alloy)",
+ "quantity": 10,
+ "units": {
+  "design": "inch",
+  "step_file": "mm"
+ },
+ "bounding_box_mm": [
+  102.54,
+  69.545,
+  19.507
+ ],
+ "default_tolerance": "Tolerances are in the STEP file as AP242 PMI. Where the PMI gives none: ±0.005 in (CNC Gym assumption).",
+ "notes": [
+  "No 2D drawing is published. The STEP file (AP242) carries the PMI.",
+  "Model origin is as published: X0 Y0 at one corner of the part, Z from -4.267 mm (fin side) to +15.24 mm (boss tops).",
+  "The quantity of 10 was set by CNC Gym; the source does not give one.",
+  "Break sharp edges unless a radius or chamfer is modelled."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "plate body",
+   "key_dims": "about 4.04 x 2.74 in plate, 0.768 in overall height over bosses"
+  },
+  {
+   "feature_id": "F02",
+   "type": "cylindrical bosses",
+   "key_dims": "several round bosses standing up from the top face (see model)"
+  },
+  {
+   "feature_id": "F03",
+   "type": "fins / ribs",
+   "key_dims": "thin fins on the underside, down to Z -4.267 mm"
+  },
+  {
+   "feature_id": "F04",
+   "type": "holes",
+   "qty": 4,
+   "key_dims": "Ø6.35 mm (0.250 in) thru"
+  },
+  {
+   "feature_id": "F05",
+   "type": "holes",
+   "qty": "several",
+   "key_dims": "Ø3.25 mm (0.128 in), Ø3.81 mm (0.150 in), Ø4.76 mm (0.1875 in), Ø6.86 mm (0.270 in)"
+  },
+  {
+   "feature_id": "F06",
+   "type": "counterbores",
+   "key_dims": "Ø9.525 mm (0.375 in) counterbores and Ø5.59 mm bores in bosses"
+  },
+  {
+   "feature_id": "F07",
+   "type": "edge breaks",
+   "key_dims": "modelled chamfers and corner radii (B-spline blends) on the top side"
+  }
+ ],
+ "licence": "NIST public data. The package notice says the material may be used, copied, distributed and modified provided the notice is kept and changes are marked. Works of NIST employees are not subject to copyright in the United States (17 U.S.C. 105). The full NIST notice is in NOTICE at the repository root: see NOTICE.",
+ "attribution": "Source: NIST Smart Manufacturing Systems (SMS) Test Bed, Technical Data Packages, https://github.com/usnistgov/smstestbed (tdp/). Courtesy of the National Institute of Standards and Technology. Changed by CNC Gym on 2026-12-21: see notes. Use of the NIST logo is not allowed; no endorsement by NIST is implied.",
+ "changes": "part.step is the published 827-9999-904.stp, byte for byte. Only the folder name and the task text are CNC Gym work.",
+ "bounding_box_min_mm": [
+  0,
+  0,
+  -4.267
+ ],
+ "bounding_box_max_mm": [
+  102.54,
+  69.545,
+  15.24
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": "m-02-manifold-block",
+ "tier": "medium",
+ "source": "synthetic",
+ "stock": "Pre-squared 1018 CRS blank 2.50 x 2.00 x 1.530 (XY at finish size, bottom finished)",
+ "expected_setups": [
+  "Op1: vise, top (+Z) up; face, top ports, cross holes, mounting holes",
+  "Op2: vise, +X end face up; end port and main passage"
+ ],
+ "setup_notes": [],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "intended_process": "Face mill, finish pass",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F02",
+   "type": "blind_hole",
+   "intended_process": "Op2: spot drill, peck drill Ø.250 to 2.10 (8xD: G83 full-retract pecks or a parabolic/through-coolant drill), flood coolant",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F03",
+   "type": "tapped_hole",
+   "intended_process": "Op2: drill R (.339) x .44 before the passage, tap 1/8-27 NPT taper tap to gauge depth (or NPT thread mill)",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F04",
+   "type": "blind_hole",
+   "intended_process": "Op1: spot drill, peck drill Ø.188 into the passage (reduce feed at breakout); deburr intersections",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "intended_process": "Op1: spot drill, drill R (.339) x .44, then Ø.188 cross hole, tap 1/8-27 NPT",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  },
+  {
+   "feature_id": "F06",
+   "type": "through_hole",
+   "intended_process": "Spot drill, drill 9/32 (.281) thru",
+   "acceptable_alternatives": [],
+   "not_acceptable": []
+  }
+ ],
+ "flags": [
+  "Ø.250 passage 2.10 deep (8xD): peck strategy and coolant.",
+  "Cross holes break into the passage: reduce feed at breakout and deburr the intersections."
+ ],
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}

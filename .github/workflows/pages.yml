@@ -1,0 +1,84 @@
+# Deploys the CNC Gym page to GitHub Pages.
+# The artifact mirrors the repo layout (site/ and tasks/<id>/preview.png), so the page's relative
+# links to ../tasks/<id>/preview.png work unchanged. The root index.html forwards to site/.
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that site/tasks.js matches tasks/
+        run: python3 tools/site_tasks.py --check
+
+      # The page shows only per-model counts of the private set. A full private board names its tasks,
+      # so it must never be in the repo: commit only the output of tools/readme_board.py --private-out.
+      - name: Check that site/board-private.json holds only per-model counts
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, sys
+          p = pathlib.Path("site/board-private.json")
+          if p.exists():
+              b = json.loads(p.read_text())
+              extra = set(b) - {"generated", "models"}
+              keys = {k for m in b.get("models", []) for k in m} - {"model", "display", "graded_a", "n"}
+              if extra or keys:
+                  sys.exit(f"site/board-private.json has more than per-model counts: {sorted(extra | keys)}")
+          EOF
+
+      - name: Assemble the site
+        run: |
+          set -euo pipefail
+          mkdir -p _site/site _site/tasks
+          cp -R site/. _site/site/
+          rm -f _site/site/board.dev.json _site/site/board-private.dev.json _site/site/.gitignore
+          for png in tasks/*/preview.png; do
+            id="$(basename "$(dirname "$png")")"
+            mkdir -p "_site/tasks/$id"
+            cp "$png" "_site/tasks/$id/preview.png"
+          done
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>CNC Gym</title>
+          <meta http-equiv="refresh" content="0; url=site/">
+          <link rel="canonical" href="site/">
+          </head>
+          <body><p><a href="site/">CNC Gym</a></p></body>
+          </html>
+          EOF
+          touch _site/.nojekyll
+          echo "previews: $(ls _site/tasks | wc -l)"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

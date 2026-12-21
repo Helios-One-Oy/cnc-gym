@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cncgym"
+version = "0.1.0"
+description = "CNC Gym: a public benchmark for AI CNC programming (3-axis mill, posted G-code)"
+readme = "SPEC.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "scipy",
+  "trimesh",
+  "matplotlib",
+  "cadquery-ocp>=7.7,<8",
+]
+
+[project.optional-dependencies]
+fast = ["numba"]
+sandbox = ["cadquery", "shapely"]
+test = ["pytest"]
+
+[project.scripts]
+cncgym = "cncgym.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cncgym*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

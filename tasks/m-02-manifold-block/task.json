@@ -1,0 +1,72 @@
+{
+ "id": "m-02-manifold-block",
+ "name": "Manifold block",
+ "tier": "medium",
+ "source": "synthetic",
+ "material": "1018 cold-rolled steel",
+ "quantity": 5,
+ "units": {
+  "design": "inch",
+  "step_file": "mm (inch design scaled by 25.4)"
+ },
+ "size": "2.50 x 2.00 x 1.500",
+ "bounding_box_in": [
+  2.5,
+  2.0,
+  1.5
+ ],
+ "bounding_box_mm": [
+  63.5,
+  50.8,
+  38.1
+ ],
+ "default_tolerance": "±.005 in unless noted",
+ "notes": [
+  "Break all sharp edges .005-.015 unless a chamfer is specified.",
+  "Tapped holes are modeled at tap-drill diameter to drill depth; the thread callout is authoritative.",
+  "Model origin: centre of bottom face, +Z up. STEP geometry is in mm (inch design scaled by 25.4)."
+ ],
+ "features": [
+  {
+   "feature_id": "F01",
+   "type": "face",
+   "key_dims": "top face to 1.500"
+  },
+  {
+   "feature_id": "F02",
+   "type": "blind_hole",
+   "key_dims": "main passage Ø.250 x 2.10 deep (full dia) along -X",
+   "location": "+X end face, Y0 Z.750"
+  },
+  {
+   "feature_id": "F03",
+   "type": "tapped_hole",
+   "key_dims": "1/8-27 NPT end port, tap drill R (.339) x .44",
+   "location": "+X end face, Y0 Z.750"
+  },
+  {
+   "feature_id": "F04",
+   "type": "blind_hole",
+   "qty": 2,
+   "key_dims": "Ø.188 cross holes breaking into main passage",
+   "location": "top face X-.600 and X+.400, Y0; depth to Z.625"
+  },
+  {
+   "feature_id": "F05",
+   "type": "tapped_hole",
+   "qty": 2,
+   "key_dims": "1/8-27 NPT top ports, tap drill R (.339) x .44",
+   "location": "top face X-.600 and X+.400, Y0"
+  },
+  {
+   "feature_id": "F06",
+   "type": "through_hole",
+   "qty": 2,
+   "key_dims": "Ø.281 thru mounting",
+   "location": "X-.900 Y-.700 and X+.900 Y+.700"
+  }
+ ],
+ "drawing": "drawing.pdf",
+ "licence": "CC BY 4.0 (pending)",
+ "attribution": "Helios One"
+}
