@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T21:22:33Z",
+  "generated": "2026-12-21T21:58:04Z",
   "scoring": {
     "letters": {
       "A": 100,
@@ -380,11 +380,12 @@
       "source": "public-real",
       "labels": [
         "claude-fable-5-2",
+        "claude-haiku-5-5",
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "n_runs": 3,
-      "mean_score": 90
+      "n_runs": 4,
+      "mean_score": 85
     },
     {
       "id": "p-05-rptu-round-pocket-pins",
@@ -632,42 +633,40 @@
       "mixed_judges": false,
       "grades": {
         "A": 2,
-        "B": 8,
+        "B": 9,
         "C": 7,
         "D": 14,
         "gate_fail": 5,
         "no_package": 0,
         "timeout": 0
       },
-      "a_share": 0.056,
+      "a_share": 0.054,
       "a_share_ci": [
         0.015,
-        0.181
+        0.177
       ],
-      "overall": 27.92,
+      "overall": 29.05,
       "by_tier": {
         "easy": 34,
-        "medium": 35,
+        "medium": 37.69,
         "hard": 21.84
       },
-      "n_tasks": 36,
+      "n_tasks": 37,
       "n_tasks_total": 37,
-      "n_runs": 36,
-      "n_scored": 36,
-      "n_pending": 1,
-      "gate_pass_rate": 0.861,
+      "n_runs": 37,
+      "n_scored": 37,
+      "n_pending": 0,
+      "gate_pass_rate": 0.865,
       "contaminated_runs": 0,
-      "outside_access_runs": 14,
-      "mean_minutes": 14.76,
-      "mean_turns": 38.39,
-      "mean_input_tokens": 4271296.39,
-      "mean_output_tokens": 157953.89,
-      "mean_cycle_time_min": 16.21
+      "outside_access_runs": 15,
+      "mean_minutes": 14.82,
+      "mean_turns": 38.95,
+      "mean_input_tokens": 4338125.35,
+      "mean_output_tokens": 158036.03,
+      "mean_cycle_time_min": 16.05
     }
   ],
-  "pending": {
-    "claude-haiku-5-5": 1
-  },
+  "pending": {},
   "runs": [
     {
       "model": "claude-fable-5-2",
@@ -2354,6 +2353,32 @@
       "judge": "claude-opus-5-5",
       "judge_effort": "high",
       "checker_version": "0.1.0+895db5af56",
+      "kind": "model",
+      "note": null,
+      "grader_version": "1605728395",
+      "judged_blind": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task": "p-04-rptu-freeform-pocket",
+      "tier": "medium",
+      "attempt": 1,
+      "gate": "pass",
+      "grade": "B",
+      "score": 70,
+      "minutes": 17.01,
+      "turns": 59,
+      "input_tokens": 6743968,
+      "output_tokens": 160993,
+      "cycle_time_min": 10.95,
+      "agent_status": "done",
+      "contaminated": false,
+      "outside_access": 1,
+      "network_access": 0,
+      "effort": "high",
+      "judge": "claude-opus-5-5",
+      "judge_effort": "high",
+      "checker_version": "0.1.0+989e31b5e3",
       "kind": "model",
       "note": null,
       "grader_version": "1605728395",

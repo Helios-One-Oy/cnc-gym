@@ -14,14 +14,13 @@ Updated 2026-12-21. Share of tasks per grade. Ranked by Graded A, then by score.
 | Claude Opus 5.5 | 57% (21/37), 41-71% | 32% (12/37) | 11% (4/37) | 76.6 | 57% (4/7) | 37/37 |
 | Claude Fable 5.2 | 54% (20/37), 38-69% | 35% (13/37) | 11% (4/37) | 77.7 | 71% (5/7) | 37/37 |
 | Claude Sonnet 5.5 | 32% (12/37), 20-48% | 38% (14/37) | 30% (11/37) | 56.1 | 29% (2/7) | 37/37 |
-| Claude Haiku 5.5 (partial) | 6% (2/36), 2-18% | 42% (15/36) | 53% (19/36) | 27.9 | 0% (0/5) | 36/37 |
+| Claude Haiku 5.5 | 5% (2/37), 2-18% | 43% (16/37) | 51% (19/37) | 29.1 | 0% (0/7) | 37/37 |
 
 - **Graded A:** the judge model found no unsafe, scrap or wrong-process finding against the key. Not verified by a machinist or on a machine. The range after the count is the 95 percent interval.
 - **Graded B or C:** as written it would make a bad part or break a tool, uses a wrong process for a feature, or has too many quality problems.
 - **Graded D or failed:** an unsafe finding (a crash, a wrong tool, a process that cannot make the part), no program that passed the gate, a timeout, or a voided run.
 - **Score:** A 100, B 70, C 35, anything else 0, averaged over the model's tasks.
 - **Private set:** 7 tasks that are not published, run and graded the same way. Only the share graded A is shown.
-- **Partial:** not yet scored on every task, or runs wait for the judge.
 
 Grades per task and model: [the page](https://helios-one-oy.github.io/cnc-gym/) (also in `site/`).
 <!-- board:end -->
