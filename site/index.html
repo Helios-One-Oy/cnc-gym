@@ -123,7 +123,7 @@
     <p>Each task is one part a job shop could be asked to make: a STEP model, usually a drawing, the material, the quantity and the tolerances. It says what to make, never how. The shop is a Haas VF-2 3-axis mill with a vise and a fixed tool crib.</p>
     <p>There are 37 public tasks. Helios One designed the e-, m-, x- and h- parts. The five p- parts are real parts published by NIST and RPTU. Seven more tasks are kept private.</p>
     <h3>The agent</h3>
-    <p>The agent works alone in a folder with a shell and Python. It has no CAM system. Each run gets 45 minutes of wall-clock time, including model latency and gate runs. A run still going at 45 minutes scores 0. One attempt per task. Today the harness drives only the Claude Code CLI.</p>
+    <p>The agent works alone in a folder with a shell and Python. It has no CAM system. Each run gets 45 minutes of wall-clock time, including model latency and gate runs. A run still going at 45 minutes scores 0. One attempt per task. Claude models run in the Claude Code CLI and GPT models in the Codex CLI, with the same brief.</p>
     <h3>The gate</h3>
     <p>A checker simulates material removal with the real tool shapes, setup by setup. It fails programs that gouge the part, leave material on it, rapid through stock, hit stock with the holder, use a tool that is not in the crib, exceed the machine's limits or break the lint. It does not model the vise, clamps or fixtures. A package that fails scores 0.</p>
     <h3>The judge</h3>
@@ -131,9 +131,10 @@
     <h3>Limits</h3>
     <ul class="limits">
       <li>Nothing has been cut on a machine.</li>
-      <li>Grades come from one judge model against keys written by Helios One. The judge is from the same model family as the models on the board.</li>
+      <li>Grades come from one judge model against keys written by Helios One. The judge is a Claude model, from the same family as most models on the board.</li>
       <li>The public keys are published, so public scores are open to memorisation. The private set is the check.</li>
       <li>The gate does not model the vise, clamps or fixtures. It does not simulate cutter compensation or threads as threads.</li>
+      <li>GPT-6.3 Astra is close to the ceiling of this task set. The next version needs harder parts. Cycle time is not scored.</li>
       <li>One attempt per task. Gaps under about 15 points between two models are within noise.</li>
     </ul>
   </section>

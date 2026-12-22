@@ -1045,3 +1045,86 @@ def test_judge_effort_is_independent(world):
     from cncgym.harness.commands import build_parser
     a = build_parser().parse_args(["run", "--model", "m", "--all", "--effort", "medium"])
     assert a.effort == "medium" and a.judge_effort == "high"
+
+
+# ---- the codex adapter ----------------------------------------------------------------------------
+
+def _codex_log(tmp_path, job, edits=None, finished=True, model="gpt-6.3-astra"):
+    """A codex exec log and its session file, in the shapes codex-cli 0.179 writes."""
+    from cncgym.harness.adapters import CodexAdapter
+    ad = CodexAdapter(tmp_path / "codex-home")
+    log = tmp_path / "agent.jsonl"
+    rows = [{"type": "thread.started", "thread_id": "tid-1"}, {"type": "turn.started"},
+            {"type": "error", "message": "Reconnecting... 1/5"}]
+    if finished:
+        rows += [{"type": "item.completed", "item": {"type": "agent_message", "text": "done"}},
+                 {"type": "turn.completed", "usage": {"input_tokens": 100, "cached_input_tokens": 60,
+                                                      "cache_write_input_tokens": 30, "output_tokens": 9}}]
+    log.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+
+    def item(it):
+        return {"type": "event_msg", "payload": {"type": "item_completed", "item": it}}
+    usage = {"input_tokens": 100, "cached_input_tokens": 60, "cache_write_input_tokens": 30, "output_tokens": 9}
+    roll = [item({"type": "CommandExecution", "id": "c1", "command": ["/bin/bash", "-c", "ls -la"],
+                  "cwd": f"file://{job}"}),
+            item({"type": "FileChange", "id": "f1", "changes": edits or {f"{job}/a.py": {"type": "add", "content": "x = 1\n"}}}),
+            {"type": "response_item", "payload": {"type": "custom_tool_call", "name": "exec", "call_id": "x1",
+             "input": 'text(await tools.write_stdin({session_id:4,chars:"print(6*7)\\n",yield_time_ms:300}))'}},
+            {"type": "token_usage_record", "payload": {"model": model, "thread_token_usage": usage}},
+            {"type": "token_usage_record", "payload": {"model": model, "thread_token_usage": {**usage, "input_tokens": 200}}}]
+    sess = tmp_path / "codex-home" / ".codex" / "sessions" / "2026" / "12" / "22"
+    sess.mkdir(parents=True)
+    (sess / "rollout-2026-12-22T00-00-00-tid-1.jsonl").write_text("\n".join(json.dumps(r) for r in roll) + "\n")
+    ad.collect(log)
+    return ad, log
+
+
+def test_codex_log_tokens_models_and_calls(tmp_path):
+    job = tmp_path / "runs" / "m" / "t1" / "a1" / "job"
+    job.mkdir(parents=True)
+    ad, log = _codex_log(tmp_path, job)
+    st = ad.parse_log(log)
+    assert st.result_seen and not st.api_error and st.turns == 2 and st.result_text == "done"
+    assert st.served_models == ["gpt-6.3-astra"]
+    assert (st.input_tokens, st.cache_read_tokens, st.cache_write_tokens, st.output_tokens) == (110, 60, 30, 9)
+    calls = list(ad.tool_calls(log))
+    assert [c.name for c in calls] == ["Bash", "Write", "Stdin"]
+    assert calls[0].input == {"command": "ls -la", "cwd": str(job)}
+    assert calls[2].input["content"] == "print(6*7)\n"
+    a = audit_log(ad, log, job, [], forbidden=ad.private_roots())
+    assert not a["contaminated"] and a["tool_calls"] == 3
+
+
+def test_codex_audit_reads_edited_code(tmp_path):
+    job = tmp_path / "runs" / "m" / "t1" / "a1" / "job"
+    job.mkdir(parents=True)
+    keys = tmp_path / "keys"
+    edits = {f"{job}/a.py": {"type": "update", "unified_diff": f"@@ -1 +1 @@\n-x\n+open('{keys}/t1.json')\n"},
+             f"{job}/b.py": {"type": "add", "content": "import requests\n"}}
+    ad, log = _codex_log(tmp_path, job, edits)
+    root = "/" + str(tmp_path).strip("/").split("/")[0]
+    a = audit_log(ad, log, job, [], forbidden=[keys, *ad.private_roots()])
+    assert os.path.isdir(root) and set(a["contamination_reasons"]) == {"protected_path", "network"}
+
+
+def test_codex_killed_or_failed_run(tmp_path):
+    job = tmp_path / "job"
+    ad, log = _codex_log(tmp_path, job, finished=False)
+    st = ad.parse_log(log)      # killed at the cap: tokens come from the session file
+    assert not st.result_seen and st.total_input_tokens == 200 and st.output_tokens == 9
+    log.write_text(json.dumps({"type": "turn.failed", "error": {"message": "exceeded retry limit, last status: 429"}}) + "\n")
+    st = ad.parse_log(log)
+    assert st.api_error and "429" in st.error_text
+
+
+def test_codex_command_and_env(tmp_path):
+    from cncgym.harness.adapters import CodexAdapter, adapter_for
+    assert adapter_for("gpt-6.3-astra").name == "codex" and adapter_for("claude-opus-5-5").name == "claude"
+    ad = CodexAdapter(tmp_path / "h")
+    cmd = ad.agent_command("PROMPT", "gpt-6.3-astra", tmp_path)
+    assert cmd[-1] == "PROMPT" and 'model_reasoning_effort="high"' in cmd and 'web_search="disabled"' in cmd
+    with pytest.raises(ValueError):
+        ad.agent_command("P", "gpt-6.3-astra", tmp_path, "xhigh")
+    env = ad.env({"PATH": "/bin", "HOME": "/home/me", "OPENAI_API_KEY": "k", "ANTHROPIC_API_KEY": "s"})
+    assert env["HOME"] == str(tmp_path / "h") and env["CODEX_API_KEY"] == "k"
+    assert "ANTHROPIC_API_KEY" not in env and "OPENAI_API_KEY" not in env

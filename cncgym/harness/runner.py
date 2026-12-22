@@ -271,6 +271,7 @@ class Runner:
             self.log(f"{cfg.model} {task} a{cfg.attempt}: agent start (try {i + 1})")
             res = run_capped(cmd, job, self._agent_env(job), ad / "agent.jsonl", ad / "agent.stderr.log",
                              cfg.minutes * 60)
+            self.adapter.collect(ad / "agent.jsonl")
             stats = self.adapter.parse_log(ad / "agent.jsonl")
             minutes = round(res.seconds / 60, 2)
             if res.timed_out:
@@ -347,7 +348,8 @@ class Runner:
 
         # 2. contamination audit
         audit = audit_log(self.adapter, ad / "agent.jsonl", ad / "job", [cfg.venv],
-                          forbidden=[cfg.runs, REPO, cfg.tasks_dir, cfg.keys_dir])
+                          forbidden=[cfg.runs, REPO, cfg.tasks_dir, cfg.keys_dir,
+                                     *self.adapter.private_roots()])
         _dump(ad / "audit.json", audit)
 
         # 3. gate, on the trusted task copy, never the agent's

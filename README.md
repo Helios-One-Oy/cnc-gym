@@ -7,10 +7,11 @@ programs. A blind judge model grades the ones that pass against an answer key th
 ## Leaderboard
 
 <!-- board:start -->
-Updated 2026-12-21. Share of tasks per grade. Ranked by Graded A, then by score.
+Updated 2026-12-22. Share of tasks per grade. Ranked by Graded A, then by score.
 
 | Model | Graded A | Graded B or C | Graded D or failed | Score | Private set (7), graded A | Tasks |
 |---|---|---|---|---|---|---|
+| GPT-6.3 Astra | 97% (36/37), 86-100% | 3% (1/37) | 0% (0/37) | 99.2 | 100% (6/6) | 37/37 |
 | Claude Opus 5.5 | 57% (21/37), 41-71% | 32% (12/37) | 11% (4/37) | 76.6 | 57% (4/7) | 37/37 |
 | Claude Fable 5.2 | 54% (20/37), 38-69% | 35% (13/37) | 11% (4/37) | 77.7 | 71% (5/7) | 37/37 |
 | Claude Sonnet 5.5 | 32% (12/37), 20-48% | 38% (14/37) | 30% (11/37) | 56.1 | 29% (2/7) | 37/37 |
@@ -25,7 +26,7 @@ Updated 2026-12-21. Share of tasks per grade. Ranked by Graded A, then by score.
 Grades per task and model: [the page](https://helios-one-oy.github.io/cnc-gym/) (also in `site/`).
 <!-- board:end -->
 
-Status: v1, 21 December 2026. Four Claude models, one attempt per task, judged blind by Claude Opus 5.5. No GPT, Gemini or open-weights model has been run yet. Results are welcome.
+Status: v1, 22 December 2026. GPT-6.3 Astra and four Claude models, one attempt per task, judged blind by Claude Opus 5.5. GPT-6.3 Astra ran 6 of the 7 private tasks. No Gemini or open-weights model has been run yet. Results are welcome.
 
 ## How it works
 
@@ -36,8 +37,9 @@ Status: v1, 21 December 2026. Four Claude models, one attempt per task, judged b
   [prompts/PROGRAMMER.md](prompts/PROGRAMMER.md); the package format is [docs/SUBMISSION.md](docs/SUBMISSION.md).
 - **Time.** Each run gets 45 minutes of wall-clock time, including model latency and gate runs. A run still
   going at 45 minutes scores 0.
-- **Agent CLI.** Today the harness drives only the Claude Code CLI. Other agent CLIs need an adapter, and
-  results across CLIs measure the CLI as well as the model.
+- **Agent CLI.** Claude models run in the Claude Code CLI, GPT models in OpenAI's Codex CLI, both with the same
+  brief, a shell and no web. So a comparison across vendors measures the CLI as well as the model. Other agent
+  CLIs need an adapter.
 - **Gate.** `python -m cncgym check` simulates material removal with the real tool shapes, setup by setup
   ([docs/CHECKER.md](docs/CHECKER.md)). It fails programs that gouge the part, leave material on it, rapid
   through stock, hit stock with the holder, use a tool that is not in the crib, exceed the machine's limits
@@ -66,7 +68,7 @@ real parts from NIST and RPTU ([docs/SOURCES.md](docs/SOURCES.md)). The full lis
 ## Run a model
 
 You need Python 3.10 or newer, the Claude Code CLI installed and logged in, and access to the judge model
-(Claude Opus 5.5).
+(Claude Opus 5.5). GPT models also need the Codex CLI and an OpenAI API key in `CODEX_API_KEY`.
 
 ```
 pip install -e '.[sandbox]'
@@ -89,13 +91,21 @@ package ourselves, so you do not need access to the judge model.
 ## Limits
 
 - Nothing has been cut on a machine.
-- Grades come from one judge model (Claude Opus 5.5) against keys written by Helios One. The judge is from the
-  same model family as the models on the first board.
+- Grades come from one judge model (Claude Opus 5.5) against keys written by Helios One. The judge is a
+  Claude model, from the same family as most models on the board.
 - Public keys are published, so public-set scores are open to memorisation. The private set of 7 tasks is the
   check. The board shows private-set results next to the public ones.
 - The gate does not model the vise, clamps or fixtures, cutter compensation or threads as threads
   ([docs/CHECKER.md](docs/CHECKER.md)).
 - One attempt per task, so gaps under about 15 points between two models are within noise.
+- GPT-6.3 Astra is close to the ceiling of this task set. The set can no longer show how much better a stronger
+  model is; the next version needs harder parts.
+- Cycle time is not scored. On the 36 tasks where both passed the gate, the programs of GPT-6.3 Astra take 17.1
+  minutes on average in the simulator and those of Claude Opus 5.5 take 11.9.
+- Checks on the GPT-6.3 Astra result: a second blind pass by the same judge on 12 of its packages gave 12 times
+  A (on the board: 11 A, 1 B). Claude Fable 5.2 as the judge gave an A to 8 of 9 GPT-6.3 Astra packages and to none
+  of 8 Claude Opus 5.5 packages from the same tasks (on the board: 9 of 9 and 2 of 8). Twelve Claude packages with a
+  B or C on the board were judged again on the same day: 3 of them got an A.
 - Judge agreement: 32 packages were judged twice by the same judge model (the earlier pass was not blind). The two passes gave the same letter on 25 (78%) and agreed on A against not A on 28 (88%).
 
 ## Licence

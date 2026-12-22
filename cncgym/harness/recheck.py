@@ -49,7 +49,8 @@ def reaudit_one(ad: Path, runs: Path, tasks_dir: Path, keys_dir: Path, venv: Pat
         except SystemExit:
             adapter = ClaudeAdapter()
     new = audit_log(adapter, log, ad / "job", allowed,
-                    forbidden=[runs, REPO, REPO / "tasks", REPO / "keys", tasks_dir, keys_dir])
+                    forbidden=[runs, REPO, REPO / "tasks", REPO / "keys", tasks_dir, keys_dir,
+                               *adapter.private_roots()])
     same = isinstance(old, dict) and all(old.get(k) == new.get(k) for k in new)
     if not same:
         if (ad / "audit.json").exists():

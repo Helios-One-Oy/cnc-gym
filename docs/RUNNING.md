@@ -3,8 +3,8 @@
 ## Requirements
 
 - Python 3.10 or newer, and this repo installed with `pip install -e '.[sandbox]'`.
-- The Claude Code CLI (`claude`) installed and logged in. The harness drives only this CLI today, for the
-  agent and for the judge.
+- The Claude Code CLI (`claude`) installed and logged in. It runs the Claude models and the judge.
+- For a GPT model: the Codex CLI (`codex`) and an OpenAI API key in `CODEX_API_KEY` or `OPENAI_API_KEY`.
 - Access to the judge model (`claude-opus-5-5` by default), also when you test another model.
 - Network access only to build the runtime venv the first time (below). The runs themselves need the model
   API and nothing else. A run that fetches anything from the network is marked contaminated.
@@ -128,8 +128,9 @@ the cache and warms it again.
 
 The harness talks to an agent CLI through an adapter (cncgym/harness/adapters.py): the command for the
 agent, the command for the judge, a health check, the environment, and how to read the log (tokens, turns,
-errors, tool calls). Only the `claude` adapter exists. To add another CLI, write one class with those
-methods and register it in `ADAPTERS`.
+errors, tool calls). There are two: `claude` for model names that start with `claude`, and `codex` for names that
+start with `gpt-` (`--adapter` overrides). To add another CLI, write one class with those methods and register it
+in `ADAPTERS`.
 
 The claude adapter runs:
 
@@ -144,19 +145,29 @@ a shell: no subagents, no web, no scheduling or messaging tools. Settings files 
 CLI still load; run the benchmark on a machine without them. `IS_SANDBOX=1` is set.
 The CLI's usual endpoint and login are used as they are.
 
+The codex adapter runs `codex exec --json --model MODEL` with the effort in `model_reasoning_effort`, no
+sandbox and no approvals (as for claude). HOME and CODEX_HOME are `$CNCGYM_HOME/codex-home`, a folder that holds
+nothing of the user's, so no AGENTS.md, skills or config reach the model. Web search, subagents, apps, plugins,
+browser and image generation are off. The agent has a shell, a file editor and an image viewer. Unlike Claude
+Code, the CLI cannot open a PDF itself: the agent turns drawing.pdf into an image or text with a shell command.
+The environment is built from a short list, and the API key is hidden from the commands the model runs. After
+the run the harness copies the CLI's session file to `agent.rollout.jsonl`: tokens, served models and the audit's
+tool calls, file edits included, are read from it.
+
 ## Model calls and concurrency
 
 - `--par` runs at once, default 6, never more than 10. Each run holds one model session at a time (agent,
   then judge).
 - `--stagger SECONDS` (default 45) is the least time between two agent starts, so a batch does not open all
   its sessions at once.
-- `--effort LEVEL` (low, medium or high; default high) is passed to the agent as `claude --effort`.
+- `--effort LEVEL` (low, medium or high; default high) is passed to the agent as `claude --effort`, or as
+  `model_reasoning_effort` for codex.
   xhigh and max are refused. score.json and the board record it per run as `effort`.
 - `--judge-effort LEVEL` (default high) is the judge's `claude --effort`, independent of `--effort`. score.json
   records it as `judge_effort`. Keep it at high so grades compare across models. `grade`, `submit` and
   `recheck` take `--judge-effort` too (`--effort` there is an old name for it).
-- The harness reads the model name on every assistant message of the agent's and the judge's stream-json
-  logs and records the sets as `served_models` and `judge_served_models`. If the agent's log shows any model
+- The harness reads the model name on every assistant message of the agent's and the judge's logs (for codex:
+  on every response in the session file) and records the sets as `served_models` and `judge_served_models`. If the agent's log shows any model
   other than the one asked for, the run is stored as `error` with `reason: model_mismatch`: it is not scored
   and the next invocation runs the agent again. The same holds for the judge (its grade is set aside as
   grade.mismatch.json and the next invocation judges again).
