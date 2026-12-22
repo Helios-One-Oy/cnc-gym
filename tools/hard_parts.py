@@ -999,7 +999,7 @@ def draw_pdf(shape, task, dwg, path):
     rows = [("TITLE", task["name"].upper()), ("PART NO.", task["id"].upper()), ("MATERIAL", task["material"].upper()),
             ("QUANTITY", str(task["quantity"])), ("UNITS", "INCH (STEP FILE IN MM)"),
             ("TOLERANCES UNLESS NOTED", TOL_BLOCK), ("SCALE", f"{s:g}:1  THIRD ANGLE PROJECTION"),
-            ("DRAWN", "HELIOS ONE / CNC GYM  -  CC BY 4.0 (PENDING)")]
+            ("DRAWN", "HELIOS ONE / CNC GYM  -  CC BY 4.0")]
     rh = tb_h / len(rows)
     for i, (k, val) in enumerate(rows):
         yy = tb_y + tb_h - (i + 1) * rh
@@ -1136,7 +1136,7 @@ def build(fn, render=True):
         "notes": COMMON_NOTES + t["notes"],
         "features": t["features"],
         "drawing": "drawing.pdf",
-        "licence": "CC BY 4.0 (pending)",
+        "licence": "CC BY 4.0",
         "attribution": "Helios One",
     }
     key = {"id": t["id"], "tier": "hard", "source": "synthetic", **p["key"]}

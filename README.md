@@ -110,7 +110,11 @@ package ourselves, so you do not need access to the judge model.
 
 ## Licence
 
-Licence files are being added. Third-party parts keep their own terms: see [docs/SOURCES.md](docs/SOURCES.md).
+- Code (`cncgym/`, `tools/`, `tests/`, `site/` pages and scripts, `shop/build_crib.py`): MIT, see [LICENSE](LICENSE).
+- Tasks, keys, shop files, prompts, docs, `reference/` and the board results: CC BY 4.0, see
+  [LICENSE-DATA](LICENSE-DATA). Credit "CNC Gym by Helios One" with a link to this repository, and say what you
+  changed.
+- Third-party parts from NIST and RPTU keep their own terms: see [NOTICE](NOTICE).
 
 ## Contact
 

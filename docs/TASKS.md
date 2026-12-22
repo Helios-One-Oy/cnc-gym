@@ -103,4 +103,5 @@ no answer-key field, and scans tasks, keys and drawings for wording that must no
 
 ## Licence
 
-Licence files are being added. Third-party parts keep their own terms: see [SOURCES.md](SOURCES.md).
+Tasks and keys by Helios One: CC BY 4.0, see [LICENSE-DATA](../LICENSE-DATA). Third-party parts from NIST and RPTU
+keep their own terms: see [NOTICE](../NOTICE) and [SOURCES.md](SOURCES.md).

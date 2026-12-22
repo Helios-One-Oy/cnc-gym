@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TIERS = {1: "easy", 2: "medium", 3: "hard"}
-LICENCE = "CC BY 4.0 (pending)"
+LICENCE = "CC BY 4.0"
 ATTRIBUTION = "Helios One"
 KEY_FIELDS = ("intended_process", "expected_setups", "stock")
 FEATURE_FIELDS = ("feature_id", "type", "qty", "key_dims", "location", "tolerance", "finish")

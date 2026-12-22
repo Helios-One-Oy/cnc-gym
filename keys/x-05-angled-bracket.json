@@ -51,6 +51,6 @@
  "flags": [
   "The 30° face and the holes normal to it need a tilted setup (the 30° angle block); 3-axis interpolated angled holes are not acceptable."
  ],
- "licence": "CC BY 4.0 (pending)",
+ "licence": "CC BY 4.0",
  "attribution": "Helios One"
 }
